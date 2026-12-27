@@ -1,0 +1,41 @@
+---
+import Bilderbuch from '../../layouts/Bilderbuch.astro';
+import Kopf from '../../components/bilderbuch/Kopf.svelte';
+import { darsteller, farbe, stillleben } from '../../lib/bilderbuch/rezept';
+import { ladeBilder } from '../../lib/bilderbuch/woerterbuch';
+import { ladeGaenge, type Gang, type Menue } from '../../lib/menue';
+import { pb } from '../../lib/pocketbase';
+
+let menues: { m: Menue; gaenge: Gang[] }[] = [];
+let fehler = false;
+try {
+  const alle = await pb.collection('menues').getFullList<Menue>({ sort: 'titel', requestKey: null });
+  menues = await Promise.all(alle.map(async (m) => ({ m, gaenge: await ladeGaenge(m) })));
+} catch (_) {
+  fehler = true;
+}
+const bilder = await ladeBilder(menues.flatMap(({ gaenge }) => gaenge.flatMap((g) => g.rezept?.zutaten ?? [])));
+// Aus jedem Gang die zwei wichtigsten Zutaten, reihum: So ist jeder Gang im Bild
+const bild = (gaenge: Gang[]) => {
+  const je = gaenge.flatMap((g) => (g.rezept ? [darsteller(g.rezept, bilder)] : []));
+  return stillleben([...new Set([0, 1, 2, 3, 4, 5].flatMap((i) => je.flatMap((d) => d[i] ?? [])))]);
+};
+---
+
+<Bilderbuch title="Menüs">
+  <div class="e-seite z-seite">
+    <Kopf titel="Menüs" />
+    {menues.length === 0 && <p class="leer">{fehler ? 'Die Menüs sind gerade nicht erreichbar.' : 'Noch keine Menüs. Verbinde unter „Ich“ deine KI, sie stellt aus den Rezepten eins zusammen.'}</p>}
+    <ul class="m-gaenge">
+      {menues.map(({ m, gaenge }) => (
+        <li>
+          <a class="karte" href={`/menue/${m.id}`} style={farbe(m.id)}>
+            <Fragment set:html={bild(gaenge)} />
+            <strong>{m.titel}</strong>
+            <span>{m.gaenge.length} {m.gaenge.length === 1 ? 'Gang' : 'Gänge'} für {m.personen}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Bilderbuch>

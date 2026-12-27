@@ -1,0 +1,37 @@
+---
+import '../styles/grundlage.css';
+import '../styles/schriften.css';
+import '../styles/bilderbuch.css';
+import Hilfe from '../components/bilderbuch/Hilfe.svelte';
+import Uhren from '../components/bilderbuch/Uhren.svelte';
+
+interface Props {
+  title: string;
+  farbe?: string; // --g und --gt des Rezepts
+  kochen?: boolean;
+}
+const { title, farbe, kochen = false } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/symbol-192.png" />
+    <meta name="theme-color" content="#f2b430" />
+    <title>{title} — Rezeptbuch</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>" />
+  </head>
+  <body style={farbe}>
+    <slot />
+    <div id="uhren"><Uhren client:load mitte={kochen} /></div>
+    <Hilfe client:load />
+  </body>
+</html>

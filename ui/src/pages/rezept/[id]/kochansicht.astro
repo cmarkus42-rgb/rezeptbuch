@@ -1,0 +1,22 @@
+---
+import Bilderbuch from '../../../layouts/Bilderbuch.astro';
+import Kochen from '../../../components/bilderbuch/Kochen.svelte';
+import { pb } from '../../../lib/pocketbase';
+import type { Recipe } from '../../../lib/pocketbase';
+import { farbe } from '../../../lib/bilderbuch/rezept';
+import { ladeBilder } from '../../../lib/bilderbuch/woerterbuch';
+
+const { id } = Astro.params;
+let rezept: Recipe;
+try {
+  rezept = await pb.collection('recipes').getOne<Recipe>(id!, { requestKey: null });
+} catch (_) {
+  return Astro.redirect('/');
+}
+if (!rezept.schritte?.length) return Astro.redirect(`/rezept/${rezept.id}`);
+const bilder = await ladeBilder(rezept.zutaten ?? []);
+---
+
+<Bilderbuch title={`${rezept.titel} kochen`} farbe={farbe(rezept.id)} kochen>
+  <Kochen client:load rezept={rezept} bilder={bilder} />
+</Bilderbuch>

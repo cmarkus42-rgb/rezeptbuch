@@ -1,0 +1,55 @@
+{
+	servers {
+		# Steht ein eigener Proxy davor, nennt er die Adresse der Besucher (PROXY_NETZ in .env)
+		trusted_proxies static {$PROXY_NETZ:127.0.0.1/32}
+		trusted_proxies_strict
+	}
+}
+
+# X-Forwarded-For setzt immer dieses Tor: Daran erkennt die Datenbank, was von außen kommt.
+(weiter) {
+	header_up X-Forwarded-For {client_ip}
+}
+
+{$CADDY_ADRESSE} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# route: der Reihe nach, das Verbot zuerst
+	route {
+		# Verwaltung der Datenbank und Wege, die nur die Dienste untereinander benutzen
+		@intern path /_ /_/* /api/ki /api/ki/* /api/collections /api/collections/_* /api/settings* /api/logs* /api/backups* /api/crons* /api/sql* /ext/docs* /ext/openapi.json /ext/redoc* /ext/api/health
+		respond @intern 404
+
+		handle_path /ext/* {
+			request_body {
+				max_size 90MB
+			}
+			reverse_proxy lesen:8042 {
+				import weiter
+			}
+		}
+		handle /api/* {
+			request_body {
+				max_size 20MB
+			}
+			reverse_proxy datenbank:8090 {
+				import weiter
+				flush_interval -1
+			}
+		}
+		handle {
+			request_body {
+				max_size 1MB
+			}
+			reverse_proxy seite:4321 {
+				import weiter
+			}
+		}
+	}
+}

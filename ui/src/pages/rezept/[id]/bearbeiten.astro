@@ -1,0 +1,21 @@
+---
+import Bilderbuch from '../../../layouts/Bilderbuch.astro';
+import Knopf from '../../../components/bilderbuch/Knopf.svelte';
+import RecipeForm from '../../../components/RecipeForm.svelte';
+import { pb } from '../../../lib/pocketbase';
+import type { Recipe } from '../../../lib/pocketbase';
+
+let recipe: Recipe;
+try {
+  recipe = await pb.collection('recipes').getOne<Recipe>(Astro.params.id!, { requestKey: null });
+} catch (_) {
+  return Astro.redirect('/');
+}
+---
+
+<Bilderbuch title={`${recipe.titel} ändern`}>
+  <div class="e-seite">
+    <header class="e-oben"><Knopf icon="zurueck" name="Zurück zum Rezept" href={`/rezept/${recipe.id}`} /><h1>Rezept ändern</h1><span class="luft"></span><Knopf icon="frage" name="Erklärungen" class="hilfe-kn" /></header>
+    <RecipeForm client:load mode="edit" recipe={recipe} />
+  </div>
+</Bilderbuch>

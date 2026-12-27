@@ -1,0 +1,72 @@
+#!/bin/sh
+# Das Rezeptbuch betreiben. Ohne Angabe zeigt es alle Befehle.
+set -eu
+cd "$(dirname "$0")"
+sagt() { printf '%s\n' "$*"; }
+halt() { sagt "$*" >&2; exit 1; }
+db() { docker compose exec -T datenbank buch-db "$@" 2>&1 | sed -E 's#^[0-9]{4}/[0-9]{2}/[0-9]{2} [0-9:]{8} ##'; }
+in_db() { docker compose run --rm -T --no-deps --entrypoint sh "$@"; }
+
+hilfe() {
+  cat <<'TEXT'
+./buch start                      starten (baut beim ersten Mal, das dauert etwas)
+./buch stopp                      anhalten, die Daten bleiben
+./buch stand                      läuft alles?
+./buch protokoll [dienst]         mitlesen: tor, seite, datenbank, lesen
+
+./buch konto anlegen <name>       Konto, das einladen darf; zeigt das Passwort
+./buch konto passwort <name>      neues Passwort, wenn es jemand vergessen hat
+./buch konto einladen <name>      einem Konto erlauben, andere einzuladen
+./buch konto liste                alle Konten
+
+./buch warenkunde                 Warenkunde zu 68 Zutaten einlesen
+./buch beispiele laden|entfernen  acht Rezepte und ein Menü zum Ausprobieren
+
+./buch sicherung                  jetzt sichern, nach ./sicherungen
+./buch sicherungen                vorhandene Sicherungen im Paket zeigen
+./buch zurueckspielen <datei>     Stand aus einer Sicherung herstellen
+./buch aktualisieren              neue Fassung holen; sichert vorher
+TEXT
+}
+
+sicherung() {
+  mkdir -p sicherungen
+  name="rezeptbuch-$(date -u +%Y%m%d-%H%M%S).zip"
+  db sicherung "$name"
+  docker compose cp "datenbank:/daten/backups/$name" "sicherungen/$name" >/dev/null 2>&1 || halt "Die Sicherung ist nicht entstanden. Siehe: ./buch protokoll datenbank"
+  chmod 600 "sicherungen/$name"
+  sagt "Gesichert: sicherungen/$name"
+}
+
+case "${1:-hilfe}" in
+  start)
+    [ -f .env ] || halt "Es fehlt die Datei .env. Leg sie an: cp .env.beispiel .env, dann SEITE_URL eintragen."
+    docker compose up -d --wait
+    sagt "Das Buch läuft: $(sed -n 's/^SEITE_URL=//p' .env)" ;;
+  stopp) docker compose down ;;
+  stand) docker compose ps --format 'table {{.Service}}\t{{.Status}}' ;;
+  protokoll) shift; docker compose logs -f --tail 100 "$@" ;;
+  konto | beispiele | warenkunde) db "$@" ;;
+  sicherung) sicherung ;;
+  sicherungen) docker compose exec -T datenbank sh -c "ls -1 /daten/backups | grep zip\$" ;;
+  zurueckspielen)
+    datei="${2:-}"
+    [ -f "$datei" ] || halt "Aufruf: ./buch zurueckspielen sicherungen/<datei>.zip"
+    in_db datenbank -c 'cat > /tmp/s.zip && unzip -tq /tmp/s.zip >/dev/null && unzip -l /tmp/s.zip | grep -q " data.db$"' < "$datei" || halt "$datei ist keine lesbare Sicherung. Es ist nichts geändert."
+    printf 'Der jetzige Stand wird vorher gesichert und dann durch %s ersetzt. Weiter? [j/N] ' "$datei"
+    read -r ja; [ "$ja" = j ] || halt "Nichts geändert."
+    sicherung
+    docker compose stop tor seite lesen datenbank
+    in_db datenbank -c 'set -e; cat > /tmp/s.zip; cd /daten; find . -mindepth 1 -maxdepth 1 ! -name backups -exec rm -rf {} +; unzip -oq /tmp/s.zip -d /daten' < "$datei"
+    docker compose up -d --wait
+    sagt "Zurückgespielt: $datei" ;;
+  aktualisieren)
+    sicherung
+    [ ! -d .git ] || git pull --ff-only
+    docker compose pull --ignore-buildable
+    docker compose build --pull
+    docker compose up -d --wait
+    sagt "Fertig. Was neu ist, steht in CHANGELOG.md." ;;
+  hilfe | -h | --help) hilfe ;;
+  *) hilfe; exit 2 ;;
+esac

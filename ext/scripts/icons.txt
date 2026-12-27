@@ -1,0 +1,463 @@
+# Nährwerte je Bild. Daraus baut naehrwerte.py die Datei ui/src/lib/bilderbuch/naehrwerte.json.
+# Bild: Lebensmittel | Gramm je Stück | g je ml (leer: 1)
+#   Lebensmittel: Suchwörter oder =Schlüssel im Bundeslebensmittelschlüssel, u:genauer Name in USDA SR Legacy,
+#   ~ davor: nur ein naher Verwandter, 5* davor: mal fünf (getrocknet), - : zählt nicht.
+# teller/…: Zutaten, für die es noch kein Bild gibt.
+# Bild/Variante: dasselbe, dahinter | Muster. Die erste Variante, deren Muster zum Zutatentext passt, gilt.
+moehre: Karotte roh | 80 | 0.5
+pastinake: Pastinake roh | 150 | 0.5
+petersilwurzel: Wurzelpetersilie roh | 80 | 0.5
+rosenkohl: Rosenkohl roh | 15 | 0.5
+apfel: Apfel roh | 150 | 0.5
+birne: Birne roh | 160 | 0.5
+zwiebel: Speisezwiebel roh | 90 | 0.6
+schalotte: Schalotte roh | 25 | 0.6
+knoblauch: Knoblauch roh | 4 | 0.6
+ente: Ente Fleisch mit Haut roh | 350 | 1
+huhn: Hähnchen Brust ohne Haut roh | 160 | 1
+brisket: =U255100 | 1500 | 1
+schinken: Schinken roh geräuchert | 20 | 0.6
+pilz: Champignon roh | 20 | 0.4
+mais: Zuckermais roh | 200 | 0.7
+kaese: Emmentaler | 30 | 0.45
+butter: Süßrahmbutter | 250 | 0.95
+oel: Olivenöl | | 0.92
+wein: Rotwein trocken | | 1
+saft: Orangensaft | | 1.04
+sauce: u:Sauce, worcestershire | | 1.1
+milch: =M111300 | | 1.03
+honig: Honig | | 1.4
+gewuerz: u:Spices, paprika | | 0.45
+bruehe: u:Soup, vegetable broth, ready to serve | | 1
+thymian: u:Thyme, fresh | 1 | 0.15
+rosmarin: u:Rosemary, fresh | 2 | 0.2
+zitrone: Zitrone roh | 90 | 1
+orange: Orange roh | 180 | 1
+nuss: =H130100 | 1.5 | 0.5
+muskat: u:Spices, nutmeg, ground | 5 | 0.45
+salz: Speisesalz | | 1.2
+pfeffer: Pfeffer schwarz | | 0.45
+zucker: Zucker weiß | | 0.85
+zimt: u:Spices, cinnamon, ground | 4 | 0.5
+vanille: u:Vanilla extract | 3 | 0.6
+sternanis: u:Spices, anise seed | 1 | 0.45
+creme: Speisequark 20 % | 250 | 1.05
+joghurt: Joghurt 3,5 % | 150 | 1.05
+keks: Butterkeks | 6 | 0.4
+mandel: Mandel süß | 1.2 | 0.55
+holz: - | |
+tomate: Tomate roh | 90 | 0.7
+gurke: Gurke roh | 400 | 0.6
+zucchini: Zucchini roh | 220 | 0.5
+aubergine: Aubergine roh | 280 | 0.4
+paprika: Gemüsepaprika rot roh | 160 | 0.5
+brokkoli: Broccoli roh | 450 | 0.4
+blumenkohl: Blumenkohl roh | 800 | 0.4
+kohl: Weißkohl roh | 1200 | 0.35
+salat: Kopfsalat roh | 250 | 0.15
+blattgruen: Spinat roh | 5 | 0.12
+lauch: Lauch roh | 200 | 0.4
+sellerie: Knollensellerie roh | 650 | 0.5
+staudensellerie: Bleichsellerie roh | 50 | 0.5
+kartoffel: Kartoffel roh | 100 | 0.65
+suesskartoffel: Süßkartoffel roh | 250 | 0.6
+kuerbis: Kürbis roh | 1200 | 0.5
+rotebete: Rote Bete roh | 130 | 0.6
+radieschen: Radieschen roh | 12 | 0.5
+fenchel: Fenchel roh | 250 | 0.4
+spargel: Spargel roh | 60 | 0.6
+erbsen: Erbse grün, roh | | 0.65
+bohnen: Bohne grün, roh | 5 | 0.45
+ingwer: Ingwer roh | 20 | 0.6
+chili: u:Peppers, hot chili, red, raw | 10 | 0.5
+avocado: Avocado roh | 160 | 0.95
+olive: =H520800 | 4 | 0.6
+kohlrabi: Kohlrabi roh | 250 | 0.5
+gemuese: Gemüsemischung | | 0.5
+banane: Banane roh | 120 | 0.95
+limette: Limette roh | 60 | 1
+erdbeere: Erdbeere roh | 15 | 0.6
+himbeere: Himbeere roh | 4 | 0.5
+heidelbeere: Heidelbeere roh | 1.5 | 0.6
+kirsche: Süßkirsche roh | 7 | 0.6
+pflaume: Pflaume roh | 35 | 0.65
+pfirsich: Pfirsich roh | 120 | 0.6
+traube: Weintraube roh | 5 | 0.6
+ananas: Ananas roh | 1000 | 0.65
+mango: Mango roh | 300 | 0.65
+melone: Honigmelone roh | 800 | 0.6
+rhabarber: Rhabarber roh | 120 | 0.5
+granatapfel: Granatapfel roh | 150 | 0.7
+trockenobst: =F840100 | 1 | 0.65
+kokos: =H150400 | 350 | 0.35
+obst: ~F110100 | | 0.6
+hack: Hackfleisch gemischt roh | | 1
+steak: Rind Steak roh | 200 | 1
+schwein: =U574100 | 180 | 1
+keule: Hähnchen Schenkel roh | 200 | 1
+wurst: Bratwurst | 100 | 1
+salami: Salami | 5 | 0.6
+fisch: =T204100 | 150 | 1
+lachs: Lachs roh | 150 | 1
+garnele: Garnele roh | 12 | 1
+muschel: Venusmuschel roh | 5 | 1
+ei: Hühnerei roh | 55 | 1.03
+mozzarella: Mozzarella | 125 | 0.5
+feta: Feta | 180 | 0.55
+tofu: Tofu | 200 | 1
+becher: Schmand | 200 | 1
+mehl: Weizen Mehl Type 550 | | 0.6
+hafer: Hafer Flocken | | 0.4
+tuete: Backpulver | 15 | 0.9
+staerke: Mais Stärke | | 0.6
+reis: Reis poliert, roh | | 0.85
+koerner: Couscous | | 0.8
+linsen: Linse reif | | 0.8
+kichererbsen: Kichererbse reif | | 0.75
+kidney: Kidneybohne reif | | 0.75
+tomatendose: Tomate Konserve | 400 | 1
+spaghetti: Teigwaren eifrei roh | | 0.4
+nudeln: Teigwaren eifrei roh | | 0.4
+brot: Weizenmischbrot | 45 | 0.3
+toast: u:Bread, white, commercially prepared (includes soft bread crumbs) | 25 | 0.3
+teig: Blätterteig | 270 | 1
+tortilla: Weizentortilla | 50 | 0.3
+essig: Weinessig | | 1
+balsamico: Balsamico | | 1.07
+sojasauce: Sojasauce | | 1.15
+ketchup: Tomatenketchup | | 1.15
+sirup: Ahornsirup | | 1.32
+schnaps: Rum 37,5/40 % | | 0.95
+bier: Pils | | 1
+wasser: Trinkwasser | | 1
+kaffee: Kaffee Getränk | | 1
+senf: Senf mittelscharf | | 1.05
+mayo: Mayonnaise | | 0.95
+nussmus: Erdnussmus | | 1.05
+marmelade: Konfitüre | | 1.35
+kakao: Kakaopulver | | 0.45
+tomatenmark: Tomatenmark | | 1.1
+pesto: u:Sauce, pesto, ready-to-serve, shelf stable | | 1
+schokolade: Zartbitter-/Halbbitterschokolade | 20 | 0.6
+kerne: Sonnenblumenkern | | 0.6
+walnuss: Walnuss | 4 | 0.45
+petersilie: Petersilienblatt roh | 1 | 0.15
+basilikum: Basilikum roh | 0.5 | 0.12
+minze: u:Spearmint, fresh | 0.5 | 0.12
+schnittlauch: Schnittlauch roh | 1 | 0.2
+dill: u:Dill weed, fresh | 1 | 0.12
+lorbeer: u:Spices, bay leaf | 0.2 | 0.15
+salbei: ~u:Peppermint, fresh | 0.5 | 0.12
+nelke: u:Spices, cloves, ground | 0.1 | 0.45
+kurkuma: u:Spices, turmeric, ground | | 0.5
+kuemmel: u:Spices, caraway seed | | 0.45
+kraeuter: u:Spices, oregano, dried | | 0.15
+kiwi: Kiwi roh | 75 | 0.7
+tee: Schwarztee (Getränk) | 2 | 1
+eis: Vanilleeis | 50 | 0.6
+rotkohl: Rotkohl roh | 1000 | 0.35
+wirsing: Wirsing roh | 1000 | 0.3
+brombeere: Brombeere roh | 5 | 0.6
+cranberry: Preiselbeere roh | 1 | 0.5
+kuerbiskerne: Kürbiskern | | 0.6
+pakchoi: Pak Choi roh | 150 | 0.3
+chinakohl: Chinakohl roh | 800 | 0.3
+daikon: Rettich roh | 300 | 0.5
+lotuswurzel: u:Lotus root, raw | 200 | 0.6
+bambus: Bambussprosse | 20 | 0.6
+sprossen: Mungbohne Sprosse roh | | 0.4
+shiitake: Shiitake roh | 15 | 0.4
+enoki: u:Mushrooms, enoki, raw | 100 | 0.4
+morchel: Morchel getrocknet | 1 | 0.15
+thaibasilikum: ~G061000 | 0.5 | 0.12
+shiso: ~u:Spearmint, fresh | 1 | 0.12
+zitronengras: u:Lemon grass (citronella), raw | 15 | 0.4
+galgant: ~R211200 | 20 | 0.6
+kurkumawurzel: ~R211200 | 15 | 0.6
+sushiingwer: =R912000 | 5 | 0.9
+limettenblatt: ~u:Spices, bay leaf | 0.3 | 0.15
+pandan: ~u:Lemon grass (citronella), raw | 5 | 0.2
+thaiaubergine: ~G510100 | 30 | 0.5
+bittermelone: u:Balsam-pear (bitter gourd), pods, raw | 200 | 0.5
+okra: Okra roh | 12 | 0.5
+nori: Nori-Blatt | 2.5 | 0.1
+kombu: ~5*u:Seaweed, kelp, raw | 5 | 0.1
+bonito: ~3*Thunfisch roh | | 0.05
+reisnudeln: Reisnudeln roh | | 0.4
+glasnudeln: Glasnudeln | | 0.4
+mienudeln: Eierteigwaren roh | 65 | 0.4
+soba: u:Noodles, japanese, soba, dry | | 0.4
+udon: ~E401000 | 200 | 0.4
+reispapier: ~C559000 | 9 | 0.4
+wantan: u:Wonton wrappers (includes egg roll wrappers) | 8 | 0.4
+teigtasche: u:Potsticker or wonton, pork and vegetable, frozen, unprepared | 20 | 0.5
+fladenbrot: Weizenfladenbrot | 80 | 0.3
+naan: u:Bread, naan, plain, commercially prepared, refrigerated | 100 | 0.3
+injera: ~0.6*=B782100 | 120 | 0.5
+maistortilla: u:Tortillas, ready-to-bake or -fry, corn | 25 | 0.3
+nachos: Tortillachips | 2 | 0.15
+burgerbroetchen: u:Rolls, hamburger or hotdog, plain | 60 | 0.2
+fischsauce: u:Sauce, fish, ready-to-serve | | 1.2
+austernsauce: u:Sauce, oyster, ready-to-serve | | 1.2
+hoisin: u:Sauce, hoisin, ready-to-serve | | 1.2
+palmoel: Palmöl | | 0.92
+rosenwasser: Trinkwasser | | 1
+granatapfelsirup: Fruchtsirup | | 1.32
+sriracha: u:Sauce, hot chile, sriracha | | 1.1
+sake: u:Alcoholic beverage, rice (sake) | | 1
+gochujang: ~H862200 | | 1.15
+miso: Miso | | 1.15
+sambal: Sambal Oelek | | 1.05
+chilioel: Sojaöl | | 0.92
+currypasterot: ~R146100 | | 1.1
+currypastegruen: ~R146100 | | 1.1
+currypastegelb: ~R146100 | | 1.1
+kimchi: u:Cabbage, kimchi | | 0.9
+salzzitrone: ~F601100 | 60 | 1
+ghee: Butterschmalz | | 0.92
+wasabi: Wasabi-Paste | 3 | 1.1
+sesampaste: Sesammus | | 1
+kokosdose: Kokosmilch | 400 | 0.98
+palmzucker: ~u:Sugars, brown | 20 | 0.8
+tamarinde: u:Tamarinds, raw | 10 | 1.2
+linsenrot: Linse rot reif | | 0.85
+linsengelb: Erbse reif | | 0.85
+linsenschwarz: Linse reif | | 0.85
+bohnenweiss: Gartenbohne reif | | 0.8
+augenbohnen: Augenbohne reif | | 0.75
+bohnenschwarz: u:Beans, black, mature seeds, raw | | 0.8
+roestzwiebeln: Röstzwiebeln | | 0.3
+sesam: Sesam | | 0.6
+sesamschwarz: Sesam | | 0.6
+senfkoerner: u:Spices, mustard seed, ground | | 0.7
+koriandersaat: u:Spices, coriander seed | | 0.35
+kreuzkuemmel: u:Spices, cumin seed | | 0.45
+kardamom: u:Spices, cardamom | 0.2 | 0.4
+sichuanpfeffer: ~R258100 | | 0.35
+pfefferkoerner: Pfeffer schwarz | 0.05 | 0.55
+safran: u:Spices, saffron | 0.01 | 0.15
+erdnuss: u:Peanuts, all types, raw | 1 | 0.6
+cashew: Cashew | 1.5 | 0.55
+pistazie: Pistazie | 0.7 | 0.5
+pekannuss: Pekannuss | 2 | 0.45
+berbere: u:Spices, chili powder | | 0.45
+sumach: ~u:Spices, paprika | | 0.5
+rasel: ~u:Spices, curry powder | | 0.45
+garam: ~u:Spices, curry powder | | 0.45
+zatar: ~u:Spices, thyme, dried | | 0.25
+gochugaru: u:Spices, pepper, red or cayenne | | 0.4
+fuenfgewuerz: ~u:Spices, curry powder | | 0.45
+currypulver: u:Spices, curry powder | | 0.45
+jalapeno: u:Peppers, jalapeno, raw | 15 | 0.5
+chiligelb: ~u:Peppers, hot chili, red, raw | 20 | 0.5
+chilitrocken: u:Spices, pepper, red or cayenne | 2 | 0.2
+habanero: ~u:Peppers, hot chili, red, raw | 8 | 0.5
+tomatillo: u:Tomatillos, raw | 35 | 0.7
+maislila: Mais roh | 150 | 0.7
+maisweiss: u:Corn, sweet, white, raw | 200 | 0.7
+roestmais: ~C341000 | | 0.6
+maniok: Maniok roh | 400 | 0.6
+kartoffellila: ~K110100 | 80 | 0.65
+kartoffelgelb: Kartoffel roh | 80 | 0.65
+kochbanane: Kochbanane roh | 200 | 0.8
+litschi: Litschi roh | 12 | 0.9
+drachenfrucht: ~F556100 | 300 | 0.8
+papaya: Papaya roh | 400 | 0.7
+papayagruen: ~F517100 | 600 | 0.4
+jackfrucht: Jackfrucht | 20 | 0.6
+maracuja: Passionsfrucht roh | 20 | 1
+feige: Feige roh | 45 | 0.7
+dattel: Dattel getrocknet | 8 | 0.8
+kaki: Kaki roh | 180 | 0.8
+berberitze: ~u:Currants, zante, dried | | 0.4
+rose: Schwarztee (Getränk) | 0.2 | 0.05
+weinblatt: u:Grape leaves, canned | 4 | 0.3
+schweinebauch: Schwein Bauch roh | 400 | 1
+bacon: Frühstücksspeck | 12 | 0.6
+rippchen: Schwein Rippe roh | 60 | 1
+lammkotelett: Lamm Kotelett roh | 90 | 1
+fleischspiess: =U632100 | 120 | 1
+tintenfisch: Tintenfisch roh | 100 | 1
+krabbe: Krabbe roh | 200 | 1
+miesmuschel: Miesmuschel roh | 5 | 1
+jakobsmuschel: Jakobsmuschel roh | 25 | 1
+rogen: Kaviar | | 1
+fischbaellchen: ~T930800 | 15 | 1
+wachtelei: Wachtelei roh | 10 | 1.03
+halloumi: Halloumi | 225 | 0.6
+paneer: ~u:Cheese, ricotta, whole milk | 200 | 0.6
+cheddar: Cheddar | 25 | 0.45
+marshmallow: Marshmallow | 7 | 0.2
+limabohnen: Limabohne reif | | 0.75
+rocoto: ~u:Peppers, hot chili, red, raw | 40 | 0.5
+kokosbluetenzucker: ~u:Sugars, brown | | 0.75
+tempeh: u:Tempeh | 200 | 1
+koriander: u:Coriander (cilantro) leaves, raw | 0.5 | 0.12
+fruehlingszwiebel: Frühlingszwiebel roh | 20 | 0.4
+curryblatt: ~u:Spices, bay leaf | 0.1 | 0.1
+yams: Yamswurzel roh | 400 | 0.65
+taro: u:Taro, raw | 150 | 0.65
+wasserkastanie: u:Waterchestnuts, chinese, (matai), raw | 12 | 0.65
+nopales: u:Nopales, raw | 100 | 0.6
+bananenbluete: ~G410100 | 300 | 0.4
+bananenblatt: - | |
+schlangenbohne: ~G710100 | 12 | 0.45
+ruebchen: Weiße Rübe roh | 80 | 0.6
+lilie: ~G480400 | 0.5 | 0.15
+pommes: Pommes frites | | 0.4
+knochen: - | 500 |
+reiskuchen: ~0.65*=C352000 | 12 | 0.8
+krupuk: ~C546000 | 3 | 0.1
+garnelenpaste: ~3*=T753100 | | 1.1
+trockengarnele: ~3.5*=T753100 | 1 | 0.3
+sardelle: u:Fish, anchovy, european, canned in oil, drained solids | 4 | 1
+bruehwuerfel: Brühwürfel | 10 | 1
+kondensmilch: Kondensmilch gezuckert | 400 | 1.3
+limettetrocken: ~5*=F602100 | 5 | 0.5
+sternfrucht: Karambole roh | 100 | 0.7
+physalis: Physalis roh | 5 | 0.6
+guave: Guave roh | 100 | 0.7
+cherimoya: Cherimoya roh | 300 | 0.8
+lucuma: ~F545100 | 200 | 0.5
+durian: u:Durian, raw or frozen | 100 | 0.9
+ginseng: ~R211200 | 20 | 0.5
+klettenwurzel: u:Burdock root, raw | 120 | 0.5
+currywuerfel: ~R911000 | 20 | 0.9
+
+# Varianten: wo ein Bild Verschiedenes abdeckt
+milch,kokos,kokosdose/kokoswasser: Kokoswasser | | 1 | kokoswasser
+milch/kokosmilch: Kokosmilch | 400 | 0.98 | kokos
+milch/buttermilch: Buttermilch | | 1.03 | buttermilch
+milch/sahne: Schlagsahne mind. 30 % | 200 | 1 | sahne|rahm|obers|cream
+milch/pflanzendrink: Haferdrink | | 1.03 | hafer|soja|mandel|reisdrink|pflanz
+milch,creme/milchpulver: Vollmilchpulver | | 0.5 | milchpulver
+creme,becher/mascarpone: Mascarpone | 250 | 1 | mascarpone
+creme,becher/frischkaese: ~u:Cheese, cream | 200 | 1 | frischkäse|philadelphia|cream cheese
+creme,becher,kaese,paneer/ricotta: u:Cheese, ricotta, whole milk | 250 | 1 | ricotta
+creme,becher/magerquark: Speisequark Magerstufe | 250 | 1.05 | mager
+creme,becher,milch/creme-fraiche: =M176800 | 200 | 1 | cr[eèé]me|double
+creme,becher,milch/saure-sahne: =M172500 | 200 | 1 | saure[rn]? sahne|sauerrahm
+creme,becher/schmand: =M172700 | 200 | 1 | schmand
+becher,creme,butter/margarine: =Q400000 | 250 | 0.95 | margarine
+creme,joghurt/griechisch: Sahnejoghurt mind. 10 % Fett | 150 | 1.05 | griech|labneh|sahnejog|türkisch
+joghurt/mager: =M141100 | 150 | 1.05 | mager|0,[1-5] ?%
+kaese/parmesan: u:Cheese, parmesan, hard | 30 | 0.4 | parmes|pecorino|grana
+kaese/ziegenkaese: u:Cheese, goat, soft type | 150 | 0.6 | ziege
+kaese/gouda: Gouda | 25 | 0.45 | gouda|edamer|butterk
+kaese/blauschimmel: Gorgonzola | 150 | 0.6 | gorgonz|blau|roquef|stilton
+feta/ziegenkaese: u:Cheese, goat, soft type | 150 | 0.6 | ziege
+ei,wachtelei/eigelb: Hühnerei Eigelb roh | 19 | 1.03 | eigelb|dotter
+ei/eiweiss: =E113100 | 33 | 1.03 | eiwei[sß]|eiklar
+huhn,keule/huhn-ganz: u:Chicken, broilers or fryers, meat and skin, raw | 900 | 1 | ganz|suppenhuhn|poularde|brathähnchen
+huhn,keule/fluegel: u:Chicken, broilers or fryers, wing, meat and skin, raw | 60 | 1 | flügel|wings
+huhn/pute: =V486100 | 160 | 1 | pute|truthahn
+keule/lammkeule: ~U867100 | 1500 | 1 | lamm|ziege|hammel
+keule/entenkeule: u:Duck, domesticated, meat and skin, raw | 250 | 1 | ente|gans
+keule/putenkeule: =V485100 | 800 | 1 | pute|truthahn
+ente/entenkeule: =V464100 | 200 | 1 | keule|schenkel
+ente/entenbrust: u:Duck, wild, breast, meat only, raw | 300 | 1 | ohne haut
+ente/ente-ganz: =V464100 | 1300 | 1 | ganz|flugente
+steak/leber: =V531100 | 120 | 1 | leber
+steak/kalb: Kalb Schnitzel roh | 150 | 1 | kalb
+steak/wild: Reh Keule roh | 180 | 1 | reh|hirsch|wild
+steak/lamm: ~U807000 | 120 | 1 | lamm
+steak/schmorfleisch: =U151100 | 200 | 1 | gulasch|wade|schulter|hals|bein|schmor|backe|bäck
+schwein/filet: Schwein Filet roh | 400 | 1 | filet|lende
+schwein/nacken: =U632100 | 200 | 1 | nacken|kamm|hals
+schwein/bauch: =U642100 | 400 | 1 | bauch
+hack/rinderhack: =U010100 | | 1 | rind|beef|tatar
+hack/lammhack: u:Lamb, ground, raw | | 1 | lamm
+hack/schweinehack: =U020100 | | 1 | schwein|mett
+hack/gefluegelhack: u:Chicken, ground, raw | | 1 | huhn|hähn|pute|geflügel
+schinken/speck: =W411300 | 15 | 0.6 | speck|pancetta|guanciale
+schinken/kochschinken: u:Ham, sliced, regular (approximately 11% fat) | 20 | 0.6 | gekocht|kochsch
+fisch/thunfisch-dose: =T121902 | 140 | 1 | thunfisch.*(dose|saft|konserve)
+fisch/thunfisch: Thunfisch roh | 150 | 1 | thunfisch
+fisch/forelle: Forelle roh | 250 | 1 | forelle|saibling
+fisch/makrele: Makrele roh | 200 | 1 | makrele
+fisch/hering: Hering roh | 90 | 1 | hering|matjes
+fisch/zander: Zander roh | 150 | 1 | zander|barsch|dorade|wolfsbarsch|brasse
+lachs/raeucherlachs: u:Fish, salmon, chinook, smoked | 25 | 1 | räucher|graved
+wein/weisswein: =P210000 | | 1 | wei[sß]
+wein/portwein: u:Alcoholic beverage, wine, dessert, sweet | | 1.03 | port|sherry|madeira|marsala|vermouth|wermut
+wein/sekt: =P2A6000 | | 1 | sekt|prosecco|champ|cava
+sake,wein/mirin: ~u:Alcoholic beverage, wine, dessert, sweet | | 1.1 | mirin
+schnaps/likoer: u:Alcoholic beverage, liqueur, coffee, 53 proof | | 1.1 | lik[öo]r|cointreau|amaretto|triple
+koerner/bulgur: u:Bulgur, dry | | 0.8 | bulgur
+koerner/quinoa: u:Quinoa, uncooked | | 0.75 | quinoa
+koerner/hirse: Hirse roh | | 0.85 | hirse
+koerner/graupen: =C148000 | | 0.85 | graup|gerste
+mehl/griess: =C218000 | | 0.7 | grie[sß]
+mehl/paniermehl: u:Bread, crumbs, dry, grated, plain | | 0.45 | panier|brösel|panko
+mehl/vollkorn: Weizen Vollkornmehl | | 0.55 | vollkorn
+mehl/roggen: Roggen Mehl | | 0.55 | roggen
+mehl/reismehl: Reis Mehl | | 0.65 | reis
+mehl/kichererbsenmehl: Kichererbsenmehl | | 0.5 | kichererb|besan
+mehl/mandelmehl: ~H210100 | | 0.4 | mandel
+staerke/kartoffelstaerke: Kartoffelstärke | | 0.7 | kartoffel
+tuete/trockenhefe: =R458000 | 7 | 0.6 | trocken.*hefe|hefe.*trocken|trockenhefe
+tuete/hefe: =R459000 | 42 | 1 | hefe
+tuete/gelatine: =R468000 | 1.7 | 0.7 | gelatine
+tuete/natron: =R421300 | 5 | 0.9 | natron|agar
+tuete,vanille,zucker/vanillezucker: Vanillezucker | 8 | 0.85 | vanill(e|in)-?zucker
+vanille/schote: ~u:Vanilla extract | 3 | 0.9 | schote|mark
+nuss/marone: u:Nuts, chestnuts, european, raw, peeled | 9 | 0.6 | maron|kastan
+nuss/macadamia: u:Nuts, macadamia nuts, raw | 2.5 | 0.55 | macad
+nuss/walnuss: Walnuss | 4 | 0.45 | walnu
+kerne/pinienkerne: Pinienkern | | 0.6 | pinien
+kohl/sauerkraut: Sauerkraut abgetropft, roh | | 0.6 | sauerkraut
+wirsing,kohl,blattgruen/gruenkohl: Grünkohl roh | | 0.2 | grünkohl|kale
+blattgruen/mangold: Mangold roh | 30 | 0.15 | mangold
+blattgruen,salat/rucola: Rucola roh | | 0.1 | rucola|rauke
+mais/polenta: Mais Grieß | | 0.75 | polenta|grieß|maismehl
+pilz,shiitake/getrocknet: Mischpilze getrocknet | 3 | 0.15 | getrockn
+erbsen/zuckerschote: Zuckererbse roh | 4 | 0.4 | zuckersch|zuckererb|kaisersch
+erbsen/trocken: Erbse reif | | 0.8 | getrockn|schälerb
+tomate/getrocknet: u:Tomatoes, sun-dried | 5 | 0.3 | getrockn
+tomate/dose: =G568900 | 400 | 1 | dose|konserve|stückig|geschält
+tomatendose/passiert: =R161200 | 500 | 1.03 | passier|passata|püree
+ingwer,gewuerz/ingwerpulver: u:Spices, ginger, ground | | 0.4 | ingwer.*(pulver|gemahlen)|gemahlen.*ingwer
+gewuerz,knoblauch/knoblauchpulver: u:Spices, garlic powder | | 0.55 | knoblauch.*(pulver|granulat)
+gewuerz,zwiebel/zwiebelpulver: u:Spices, onion powder | | 0.5 | zwiebel.*(pulver|granulat)
+gewuerz/piment: u:Spices, allspice, ground | 0.1 | 0.45 | piment
+kuemmel/anis: u:Spices, anise seed | | 0.45 | anis
+kuemmel,kreuzkuemmel/fenchelsaat: u:Spices, fennel seed | | 0.4 | fenchel
+kokos/fruchtfleisch: =H150100 | 350 | 0.5 | frisch|kokosnuss
+kaffee/pulver: ~S713000 | | 0.4 | pulver|gemahlen|bohnen
+kakao/schokodrink: Zucker weiß | | 0.8 | trinkschok
+zitrone,saft/zitronensaft: =F601600 | 35 | 1.02 | zitronensaft|saft.*zitron
+limette,saft/limettensaft: Limettensaft | 25 | 1.02 | limettensaft|saft.*limette|limonensaft
+orange,saft/orangensaft: Orangensaft | 80 | 1.04 | orangensaft|saft.*orange
+zitrone,orange,limette/schale: - | 3 | 0.4 | schale|abrieb|zeste
+saft/apfelsaft: Apfelsaft | | 1.04 | apfel
+saft/limonade: =N310400 | | 1.04 | limo|cola|tonic
+reis/gekocht: Reis poliert, gekocht | | 0.7 | gekocht|vom vortag
+reis/vollkorn: Reis unpoliert, roh | | 0.85 | vollkorn|natur|braun
+nudeln,spaghetti,mienudeln,udon/gekocht: Teigwaren eifrei, gekocht | 200 | 0.6 | gekocht|vorgegart
+nudeln,spaghetti/vollkorn: Vollkornteigwaren eifrei, roh | | 0.4 | vollkorn
+nudeln,spaghetti/frisch: Eier-Frischteigwaren roh | | 0.4 | frisch
+linsen,linsenschwarz/dose: Linse reif Konserve | 240 | 0.7 | dose|konserve|gekocht|abgetropft|vorgegart
+kichererbsen/dose: Kichererbse reif Konserve | 240 | 0.7 | dose|konserve|gekocht|abgetropft|glas
+kidney,bohnenschwarz/dose: Kidneybohne reif Konserve | 240 | 0.7 | dose|konserve|gekocht|abgetropft|glas
+bohnenweiss,limabohnen,augenbohnen/dose: Gartenbohne reif Konserve | 240 | 0.7 | dose|konserve|gekocht|abgetropft|glas
+bohnenweiss/sojabohne: Sojabohne reif | | 0.75 | soja
+limabohnen/edamame: Sojabohne unreif roh | | 0.65 | edamame
+limabohnen/dicke-bohnen: Dicke Bohne unreif, roh | | 0.65 | dicke|saubohne|ackerbohne|fava
+limabohnen/mungbohnen: Mungbohne reif | | 0.8 | mung
+teig/hefeteig: ~u:Bread, white, commercially prepared (includes soft bread crumbs) | 400 | 1 | hefe|pizza
+teig/filo: u:Phyllo dough | 30 | 1 | filo|yufka|phyllo|strudel
+schokolade/weiss: Schokolade weiß | 20 | 0.6 | wei[sß]
+schokolade/milch: Milchschokolade | 20 | 0.6 | milch
+teller/brezel: Laugengebäck | 85 | 0.25 | brezel|laugen
+brot,toast/broetchen: Weizenbrötchen | 60 | 0.25 | brötchen|semmel|schrippe
+brot,toast/baguette: =B781200 | 250 | 0.25 | baguette|ciabatta
+bruehe/pulver: =R810000 | 10 | 0.9 | pulver|würfel|instant|gekörnt|paste
+bruehe/fond: u:Soup, stock, chicken, home-prepared | 400 | 1 | fond|huhn|hühner|rind|kalb|knochen|enten|geflügel
+eis/wuerfel: - | 20 | 1 | würfel|crushed
+marmelade/chutney: =R144100 | | 1.2 | chutney
+nussmus/mandelmus: =H212800 | | 1.05 | mandel
+kondensmilch/ungezuckert: Kondensmilch mind. 7,5 % | 340 | 1.07 | ungesüßt|ungezuckert|evapor
+muschel/auster: =T780100 | 15 | 1 | auster
+tofu/raeuchertofu: ~u:Tofu, fried | 200 | 1 | räucher|frittiert
+wurst/wiener: =W211200 | 50 | 1 | wiener|frankfurter
+wurst/lammwurst: ~W144000 | 60 | 1 | merguez|sucuk

@@ -1,0 +1,6 @@
+---
+import Bilderbuch from '../layouts/Bilderbuch.astro';
+import Ich from '../components/bilderbuch/Ich.svelte';
+---
+
+<Bilderbuch title="Ich"><Ich client:load offen={process.env.LESEN !== 'konto'} /></Bilderbuch>

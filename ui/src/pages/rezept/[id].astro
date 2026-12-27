@@ -1,0 +1,26 @@
+---
+import Bilderbuch from '../../layouts/Bilderbuch.astro';
+import Rezept from '../../components/bilderbuch/Rezept.svelte';
+import { pb, getImageUrl } from '../../lib/pocketbase';
+import type { Recipe } from '../../lib/pocketbase';
+import { alsJsonLd } from '../../lib/bilderbuch/jsonld';
+import { voll } from '../../lib/ki/server';
+import { naehrwerte } from '../../lib/bilderbuch/naehrwerte';
+import { farbe } from '../../lib/bilderbuch/rezept';
+import { ladeBilder } from '../../lib/bilderbuch/woerterbuch';
+
+const { id } = Astro.params;
+let rezept: Recipe;
+try {
+  rezept = await pb.collection('recipes').getOne<Recipe>(id!, { requestKey: null });
+} catch (_) {
+  return Astro.redirect('/');
+}
+const bilder = await ladeBilder(rezept.zutaten ?? []);
+const naehr = naehrwerte(rezept, bilder);
+---
+
+<Bilderbuch title={rezept.titel} farbe={farbe(rezept.id)}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(alsJsonLd(rezept, voll(getImageUrl(rezept, null)), naehr)).replace(/</g, '\\u003c')} />
+  <Rezept client:load rezept={rezept} bilder={bilder} foto={getImageUrl(rezept, '800x600')} naehr={naehr} />
+</Bilderbuch>

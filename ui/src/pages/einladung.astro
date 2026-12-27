@@ -1,0 +1,6 @@
+---
+import Bilderbuch from '../layouts/Bilderbuch.astro';
+import Einladung from '../components/bilderbuch/Einladung.svelte';
+---
+
+<Bilderbuch title="Einladung"><Einladung client:load offen={process.env.LESEN !== 'konto'} /></Bilderbuch>

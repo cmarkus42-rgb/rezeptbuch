@@ -1,0 +1,45 @@
+name: Prüfen
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+jobs:
+  oberflaeche:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+        working-directory: ui
+      - run: node --test tests/*.mjs
+        working-directory: ui
+      - run: npm run build
+        working-directory: ui
+  dienst:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt && pip install pytest pytest-asyncio
+        working-directory: ext
+      - run: python -m pytest -q tests
+        working-directory: ext
+  datenbank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: PocketBase in der Fassung des Pakets holen
+        run: |
+          v=$(sed -n 's/^ARG VERSION=//p' docker/datenbank.Dockerfile); summe=$(sed -n 's/^ARG SUMME_amd64=//p' docker/datenbank.Dockerfile)
+          curl -fsSLo pb.zip "https://github.com/pocketbase/pocketbase/releases/download/v$v/pocketbase_${v}_linux_amd64.zip"
+          echo "$summe  pb.zip" | sha256sum -c -
+          unzip -q pb.zip pocketbase -d store
+      - run: python3 store/tests/versionen.py
+  paket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tests/paket.py

@@ -1,0 +1,19 @@
+---
+import Bilderbuch from '../../../layouts/Bilderbuch.astro';
+import Ablauf from '../../../components/bilderbuch/Ablauf.svelte';
+import { ladeBilder } from '../../../lib/bilderbuch/woerterbuch';
+import { ladeGaenge, type Gang, type Menue as MenueDaten } from '../../../lib/menue';
+import { pb } from '../../../lib/pocketbase';
+
+let menue: MenueDaten;
+let gaenge: Gang[];
+try {
+  menue = await pb.collection('menues').getOne<MenueDaten>(Astro.params.id!, { requestKey: null });
+  gaenge = await ladeGaenge(menue);
+} catch (_) {
+  return Astro.redirect('/menue');
+}
+const bilder = await ladeBilder(gaenge.flatMap((g) => g.rezept?.zutaten ?? []));
+---
+
+<Bilderbuch title={`Ablauf: ${menue.titel}`}><Ablauf client:load menue={menue} gaenge={gaenge} bilder={bilder} /></Bilderbuch>

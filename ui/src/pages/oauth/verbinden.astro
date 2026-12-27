@@ -1,0 +1,21 @@
+---
+import Bilderbuch from '../../layouts/Bilderbuch.astro';
+import Verbinden from '../../components/bilderbuch/Verbinden.svelte';
+import { antwort, empfaenger, pruefe } from '../../lib/ki/anmeldung';
+import { BASIS } from '../../lib/ki/server';
+
+// Die Seite darf nicht in einem fremden Rahmen stecken, sonst ließe sich die Zustimmung unterschieben
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+Astro.response.headers.set('X-Frame-Options', 'DENY');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+Astro.response.headers.set('Cache-Control', 'no-store');
+const g = pruefe(Astro.url.searchParams, BASIS);
+if ('zurueck' in g && g.zurueck) return Astro.redirect(g.zurueck);
+const gut = 'client' in g ? g : null;
+if (!gut) Astro.response.status = 400;
+const ziel = gut?.bitte.redirect_uri ?? '';
+---
+
+<Bilderbuch title="KI verbinden">
+  <Verbinden client:load name={gut?.client.name ?? ''} wohin={ziel && empfaenger(ziel)} anfrage={gut ? Astro.url.searchParams.toString() : ''} nein={gut ? antwort(ziel, BASIS, { error: 'access_denied', state: gut.bitte.state }) : ''} />
+</Bilderbuch>

@@ -1,0 +1,76 @@
+# Rezeptbuch: vier Container, eine Adresse. Einstellungen stehen in .env (Vorlage: .env.beispiel).
+# Befehle für den Alltag: ./buch
+name: rezeptbuch
+
+x-streng: &streng
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  tor:
+    image: caddy:2.11-alpine
+    <<: *streng
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      CADDY_ADRESSE: ${CADDY_ADRESSE:-${SEITE_URL:?Bitte SEITE_URL in .env eintragen}}
+      PROXY_NETZ: ${PROXY_NETZ:-127.0.0.1/32}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - zertifikate:/data
+    depends_on:
+      seite: {condition: service_healthy}
+      datenbank: {condition: service_healthy}
+
+  seite:
+    build: {context: ., dockerfile: docker/seite.Dockerfile}
+    <<: *streng
+    read_only: true
+    environment:
+      SEITE_URL: ${SEITE_URL}
+      POCKETBASE_INTERN: http://datenbank:8090
+      LESEN: ${LESEN:-konto}
+
+  datenbank:
+    build: {context: ., dockerfile: docker/datenbank.Dockerfile}
+    <<: *streng
+    environment:
+      REZEPTBUCH_PAKET: "1"
+      SEITE_URL: ${SEITE_URL}
+      LESEN: ${LESEN:-konto}
+      SICHERUNG_ZEIT: ${SICHERUNG_ZEIT-30 3 * * *}
+      SICHERUNG_BEHALTEN: ${SICHERUNG_BEHALTEN:-14}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - daten:/daten
+
+  lesen:
+    build: {context: ., dockerfile: ext/Dockerfile}
+    <<: *streng
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      POCKETBASE_URL: http://datenbank:8090
+      LLM_URL: ${LLM_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_FOTO_MODEL: ${LLM_FOTO_MODEL:-}
+      LLM_TOKEN: ${LLM_TOKEN:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_TOKEN: ${OLLAMA_TOKEN:-}
+      SPRACHE_URL: ${SPRACHE_URL:-}
+      SPRACHE_MODEL: ${SPRACHE_MODEL:-whisper-1}
+      SPRACHE_TOKEN: ${SPRACHE_TOKEN:-}
+      DIKTAT_TOKEN: ${DIKTAT_TOKEN:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  daten:
+  zertifikate:

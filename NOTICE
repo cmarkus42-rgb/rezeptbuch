@@ -1,0 +1,36 @@
+Rezeptbuch
+Copyright (c) 2026 Christian Markus and Rezeptbuch contributors
+
+The code, the ingredient drawings, the example recipes and the short film are
+distributed under the MIT License. See LICENSE.
+
+Data shipped with the source
+
+- ui/src/lib/bilderbuch/naehrwerte.json, nutrition values per ingredient, built by
+  ext/scripts/naehrwerte.py from two sources, selected, combined and rounded:
+  - Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut (2025),
+    https://doi.org/10.25826/Data20251217-134202-0, CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). If you pass the app on or run it,
+    keep the credit that it shows next to the nutrition values.
+  - USDA FoodData Central, SR Legacy (April 2018), public domain.
+- store/warenkunde.json, notes on 68 ingredients: written for this project from the
+  sources linked at each statement. The sources belong to their authors; no text of
+  theirs is included.
+
+Fonts, in ui/src/assets/schriften
+
+- Young Serif, SIL Open Font License 1.1
+- Hanken Grotesk, SIL Open Font License 1.1
+  License texts: ui/src/assets/schriften/OFL-*.txt
+
+Taken over
+
+- ui/src/styles/grundlage.css: "Preflight" of Tailwind CSS 3.4,
+  MIT, Copyright (c) Tailwind Labs, Inc.
+
+Used as separate programs or packages, installed when the containers are built
+
+- PocketBase (MIT), Caddy (Apache-2.0), Node.js (MIT), Python (PSF)
+- Astro, Svelte, PocketBase JS SDK (MIT); versions in ui/package-lock.json
+- FastAPI, recipe-scrapers, Pillow, pypdfium2 and others; versions in
+  ext/requirements.txt, licenses in the packages

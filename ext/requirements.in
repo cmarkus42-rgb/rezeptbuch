@@ -1,0 +1,21 @@
+# Direkte Abhängigkeiten. Daraus entsteht requirements.txt mit Prüfsummen (Befehl steht dort).
+beautifulsoup4
+defusedxml
+extruct
+fastapi
+httpx
+langdetect
+lxml
+lxml_html_clean
+pillow
+pillow_heif
+pydantic
+pydantic-settings
+pypdf
+pypdfium2
+python-multipart
+recipe_scrapers
+requests
+uvicorn
+w3lib
+youtube-transcript-api

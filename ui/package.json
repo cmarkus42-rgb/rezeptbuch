@@ -1,0 +1,22 @@
+{
+  "name": "rezeptbuch-ui",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.3",
+    "pocketbase": "^0.21.0",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

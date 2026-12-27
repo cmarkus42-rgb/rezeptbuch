@@ -1,0 +1,12 @@
+---
+import Bilderbuch from '../layouts/Bilderbuch.astro';
+import Sammlung from '../components/bilderbuch/Sammlung.svelte';
+import { suche } from '../lib/bilderbuch/sammlung';
+
+const erstes = await suche(Astro.url.searchParams);
+---
+
+<Bilderbuch title="Alle Rezepte">
+  <h1 class="nurvor">Rezeptbuch</h1>
+  <Sammlung client:load erstes={erstes} />
+</Bilderbuch>

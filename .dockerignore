@@ -1,0 +1,16 @@
+*
+!ui
+!ext
+!store
+!docker
+**/node_modules
+**/dist
+**/.astro
+**/.venv
+**/__pycache__
+**/tests
+store/pb_data
+store/pocketbase
+**/.DS_Store
+**/.env*
+**/._*

@@ -1,0 +1,1078 @@
+{
+ "hinweis": "Für dieses Projekt geschrieben, frei zu benutzen wie der übrige Code.",
+ "rezepte": [
+  {
+   "titel": "Rote Linsensuppe mit Zitrone",
+   "portionen": 4,
+   "tags": [
+    "suppe_eintopf",
+    "vorspeise",
+    "tuerkisch",
+    "vegan",
+    "vegetarisch",
+    "herd",
+    "huelsenfruechte",
+    "schnell",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "250",
+     "g",
+     "rote Linsen"
+    ],
+    [
+     "1",
+     "",
+     "Zwiebel"
+    ],
+    [
+     "2",
+     "",
+     "Möhren"
+    ],
+    [
+     "1",
+     "",
+     "Kartoffel"
+    ],
+    [
+     "2",
+     "EL",
+     "Olivenöl"
+    ],
+    [
+     "2",
+     "EL",
+     "Tomatenmark"
+    ],
+    [
+     "1",
+     "TL",
+     "Kreuzkümmel, gemahlen"
+    ],
+    [
+     "1",
+     "TL",
+     "Paprikapulver, edelsüß"
+    ],
+    [
+     "1,2",
+     "l",
+     "Gemüsebrühe"
+    ],
+    [
+     "1",
+     "",
+     "Zitrone"
+    ],
+    [
+     "1",
+     "TL",
+     "getrocknete Minze"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ]
+   ],
+   "schritte": [
+    "Vorbereiten: Die Zwiebel fein würfeln, Möhren und Kartoffel schälen und klein schneiden. Die roten Linsen in einem Sieb waschen, bis das Wasser klar bleibt.",
+    "Das Olivenöl in einem großen Topf erhitzen und die Zwiebel darin 5 Minuten glasig dünsten. Tomatenmark, Kreuzkümmel und Paprikapulver 1 Minute mitrösten.",
+    "Linsen, Möhren und Kartoffel dazugeben, die Gemüsebrühe angießen und alles 20 Minuten leise köcheln lassen, bis die Linsen zerfallen.",
+    "Die Suppe pürieren. Ist sie zu dick, etwas heißes Wasser unterrühren.",
+    "Mit dem Saft der halben Zitrone, Minze und Salz abschmecken. Die andere Hälfte in Spalten dazu servieren."
+   ],
+   "bausteine": [
+    {
+     "id": "b1",
+     "titel": "Suppengemüse schneiden",
+     "text": "Die Zwiebel fein würfeln. Möhren und Kartoffel schälen und klein schneiden. Die roten Linsen in einem Sieb waschen, bis das Wasser klar bleibt.",
+     "zutaten": [
+      {
+       "nr": 1,
+       "anteil": ""
+      },
+      {
+       "nr": 2,
+       "anteil": ""
+      },
+      {
+       "nr": 3,
+       "anteil": ""
+      },
+      {
+       "nr": 4,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Suppengemüse und Linsen",
+     "aktiv_min": 12,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 24,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b2",
+     "titel": "Linsensuppe kochen",
+     "text": "Das Olivenöl in einem großen Topf erhitzen und die Zwiebelwürfel darin 5 Minuten glasig dünsten. Tomatenmark, Kreuzkümmel und Paprikapulver 1 Minute mitrösten. Linsen, Möhren und Kartoffel dazugeben, die Gemüsebrühe angießen und alles 20 Minuten leise köcheln lassen, bis die Linsen zerfallen.",
+     "zutaten": [
+      {
+       "nr": 5,
+       "anteil": ""
+      },
+      {
+       "nr": 6,
+       "anteil": ""
+      },
+      {
+       "nr": 7,
+       "anteil": ""
+      },
+      {
+       "nr": 8,
+       "anteil": ""
+      },
+      {
+       "nr": 9,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [
+      "b1"
+     ],
+     "ergebnis": "Gekochte Linsensuppe",
+     "aktiv_min": 8,
+     "warten_min": 20,
+     "geraet": "herd",
+     "temp_c": 0,
+     "haltbar_std": 24,
+     "aufwaermen_min": 8
+    },
+    {
+     "id": "b3",
+     "titel": "Linsensuppe pürieren und abschmecken",
+     "text": "Die Linsensuppe pürieren. Ist sie zu dick, etwas heißes Wasser unterrühren. Mit dem Saft der halben Zitrone, Minze und Salz abschmecken. Die andere Zitronenhälfte in Spalten dazu servieren.",
+     "zutaten": [
+      {
+       "nr": 10,
+       "anteil": ""
+      },
+      {
+       "nr": 11,
+       "anteil": ""
+      },
+      {
+       "nr": 12,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [
+      "b2"
+     ],
+     "ergebnis": "Rote Linsensuppe",
+     "aktiv_min": 6,
+     "warten_min": 0,
+     "geraet": "herd",
+     "temp_c": 0,
+     "haltbar_std": 1,
+     "aufwaermen_min": 0
+    }
+   ],
+   "stand": "c83d0ef9154c9696ee2633c75363e92daf85cab6c10d4a19b1e9b4c403d5e13f"
+  },
+  {
+   "titel": "Shakshuka",
+   "portionen": 2,
+   "tags": [
+    "fruehstueck",
+    "hauptgericht",
+    "levantinisch_arabisch",
+    "vegetarisch",
+    "glutenfrei",
+    "herd",
+    "one_pot",
+    "brunch",
+    "schnell",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "1",
+     "",
+     "Zwiebel"
+    ],
+    [
+     "1",
+     "",
+     "rote Paprika"
+    ],
+    [
+     "2",
+     "",
+     "Knoblauchzehen"
+    ],
+    [
+     "3",
+     "EL",
+     "Olivenöl"
+    ],
+    [
+     "1",
+     "TL",
+     "Kreuzkümmel, gemahlen"
+    ],
+    [
+     "1",
+     "TL",
+     "Paprikapulver, geräuchert"
+    ],
+    [
+     "1",
+     "Prise",
+     "Chiliflocken"
+    ],
+    [
+     "400",
+     "g",
+     "gehackte Tomaten"
+    ],
+    [
+     "4",
+     "",
+     "Eier"
+    ],
+    [
+     "50",
+     "g",
+     "Feta"
+    ],
+    [
+     "0,5",
+     "Bund",
+     "Petersilie"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ]
+   ],
+   "schritte": [
+    "Zwiebel und Paprika in Streifen schneiden, den Knoblauch hacken.",
+    "Das Olivenöl in einer weiten Pfanne erhitzen. Zwiebel und Paprika darin 10 Minuten weich braten, dann Knoblauch, Kreuzkümmel, Paprikapulver und Chiliflocken 1 Minute mitbraten.",
+    "Die gehackten Tomaten dazugeben, salzen und 10 Minuten offen einkochen, bis die Sauce dick ist.",
+    "Mit einem Löffel vier Mulden formen und die Eier hineinschlagen. Zugedeckt bei kleiner Hitze 6 bis 8 Minuten stocken lassen, bis das Eiweiß fest ist.",
+    "Den Feta darüberbröseln, mit gehackter Petersilie bestreuen und aus der Pfanne essen."
+   ]
+  },
+  {
+   "titel": "Dal Tadka: gelbe Linsen mit Gewürzbutter",
+   "portionen": 4,
+   "tags": [
+    "hauptgericht",
+    "indisch",
+    "vegetarisch",
+    "glutenfrei",
+    "herd",
+    "huelsenfruechte",
+    "feierabend",
+    "moderat"
+   ],
+   "zutaten": [
+    [
+     "250",
+     "g",
+     "gelbe Linsen"
+    ],
+    [
+     "1",
+     "TL",
+     "Kurkuma"
+    ],
+    [
+     "1",
+     "",
+     "Zwiebel"
+    ],
+    [
+     "2",
+     "",
+     "Tomaten"
+    ],
+    [
+     "3",
+     "",
+     "Knoblauchzehen"
+    ],
+    [
+     "20",
+     "g",
+     "Ingwer"
+    ],
+    [
+     "1",
+     "",
+     "grüne Chili"
+    ],
+    [
+     "40",
+     "g",
+     "Butter"
+    ],
+    [
+     "1",
+     "TL",
+     "Kreuzkümmelsamen"
+    ],
+    [
+     "1",
+     "TL",
+     "Garam Masala"
+    ],
+    [
+     "0,5",
+     "Bund",
+     "Koriandergrün"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ]
+   ],
+   "schritte": [
+    "Die gelben Linsen waschen, mit Kurkuma und 1 Liter Wasser aufkochen und 35 Minuten weich köcheln. Den Schaum abschöpfen.",
+    "Inzwischen Zwiebel, Knoblauch, Ingwer und Chili fein hacken, die Tomaten würfeln.",
+    "Die Butter in einer Pfanne aufschäumen lassen und die Kreuzkümmelsamen darin 30 Sekunden rösten, bis sie duften. Die Zwiebel dazugeben und 8 Minuten goldbraun braten.",
+    "Knoblauch, Ingwer und Chili 1 Minute mitbraten, die Tomaten unterrühren und 5 Minuten einkochen.",
+    "Die Gewürzbutter samt Garam Masala unter die Linsen rühren, salzen und mit Koriandergrün bestreuen."
+   ]
+  },
+  {
+   "titel": "Zitronenhähnchen vom Blech mit Kartoffeln",
+   "portionen": 4,
+   "tags": [
+    "hauptgericht",
+    "griechisch",
+    "ofen",
+    "gefluegel",
+    "kartoffeln",
+    "glutenfrei",
+    "laktosefrei",
+    "comfort_food",
+    "moderat",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "8",
+     "",
+     "Hähnchenschenkel, Unterkeulen"
+    ],
+    [
+     "1",
+     "kg",
+     "Kartoffeln, festkochend"
+    ],
+    [
+     "2",
+     "",
+     "Zitronen"
+    ],
+    [
+     "6",
+     "",
+     "Knoblauchzehen"
+    ],
+    [
+     "80",
+     "ml",
+     "Olivenöl"
+    ],
+    [
+     "200",
+     "ml",
+     "Hühnerbrühe"
+    ],
+    [
+     "1",
+     "EL",
+     "Oregano, getrocknet"
+    ],
+    [
+     "2",
+     "Zweige",
+     "Rosmarin"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ],
+    [
+     "",
+     "",
+     "Pfeffer"
+    ]
+   ],
+   "schritte": [
+    "Den Ofen auf 200 °C vorheizen. Die Kartoffeln schälen und in Spalten schneiden, eine Zitrone auspressen, die andere in Scheiben schneiden.",
+    "Kartoffeln, Hähnchenschenkel und angedrückte Knoblauchzehen auf einem tiefen Blech mit Olivenöl, Zitronensaft, Oregano, Salz und Pfeffer mischen.",
+    "Die Hühnerbrühe seitlich angießen, Zitronenscheiben und Rosmarin darauf verteilen.",
+    "Auf der mittleren Schiene 55 Minuten braten. Nach der Hälfte der Zeit die Kartoffeln wenden. Fertig ist das Hähnchen, wenn an der dicksten Stelle klarer Saft austritt.",
+    "Vor dem Servieren 5 Minuten ruhen lassen und mit dem Saft vom Blech übergießen."
+   ],
+   "bausteine": [
+    {
+     "id": "b1",
+     "titel": "Kartoffeln und Zitronen vorbereiten",
+     "text": "Die Kartoffeln schälen und in Spalten schneiden. Eine Zitrone auspressen, die andere in Scheiben schneiden.",
+     "zutaten": [
+      {
+       "nr": 2,
+       "anteil": ""
+      },
+      {
+       "nr": 3,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Kartoffelspalten, Zitronensaft und Scheiben",
+     "aktiv_min": 15,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 4,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b2",
+     "titel": "Hähnchenblech belegen",
+     "text": "Kartoffelspalten, Hähnchenschenkel und angedrückte Knoblauchzehen auf einem tiefen Blech mit Olivenöl, Zitronensaft, Oregano, Salz und Pfeffer mischen. Die Hühnerbrühe seitlich angießen, Zitronenscheiben und Rosmarin darauf verteilen.",
+     "zutaten": [
+      {
+       "nr": 1,
+       "anteil": ""
+      },
+      {
+       "nr": 4,
+       "anteil": ""
+      },
+      {
+       "nr": 5,
+       "anteil": ""
+      },
+      {
+       "nr": 6,
+       "anteil": ""
+      },
+      {
+       "nr": 7,
+       "anteil": ""
+      },
+      {
+       "nr": 8,
+       "anteil": ""
+      },
+      {
+       "nr": 9,
+       "anteil": ""
+      },
+      {
+       "nr": 10,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [
+      "b1"
+     ],
+     "ergebnis": "Belegtes Hähnchenblech",
+     "aktiv_min": 10,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 2,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b3",
+     "titel": "Zitronenhähnchen braten",
+     "text": "Das belegte Hähnchenblech im heißen Ofen bei 200 °C auf der mittleren Schiene 55 Minuten braten. Nach der Hälfte der Zeit die Kartoffeln wenden. Fertig ist das Hähnchen, wenn an der dicksten Stelle klarer Saft austritt.",
+     "zutaten": [],
+     "vorprodukte": [
+      "b2"
+     ],
+     "ergebnis": "Gebratenes Zitronenhähnchen",
+     "aktiv_min": 3,
+     "warten_min": 55,
+     "geraet": "ofen",
+     "temp_c": 200,
+     "haltbar_std": 0,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b4",
+     "titel": "Zitronenhähnchen anrichten",
+     "text": "Das Zitronenhähnchen 5 Minuten ruhen lassen und mit dem Saft vom Blech übergießen.",
+     "zutaten": [],
+     "vorprodukte": [
+      "b3"
+     ],
+     "ergebnis": "Zitronenhähnchen mit Kartoffeln",
+     "aktiv_min": 2,
+     "warten_min": 5,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 0,
+     "aufwaermen_min": 0
+    }
+   ],
+   "stand": "1810c70882490f09a1056a4bd402711e5ec852e77f0ca8e643e76eea1f2a10cc"
+  },
+  {
+   "titel": "Gurkensalat mit Sesam und Chili",
+   "portionen": 4,
+   "tags": [
+    "salat",
+    "beilage",
+    "koreanisch",
+    "vegan",
+    "vegetarisch",
+    "laktosefrei",
+    "roh",
+    "express",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "2",
+     "",
+     "Salatgurken"
+    ],
+    [
+     "1",
+     "TL",
+     "Salz"
+    ],
+    [
+     "2",
+     "",
+     "Frühlingszwiebeln"
+    ],
+    [
+     "1",
+     "",
+     "Knoblauchzehe"
+    ],
+    [
+     "1",
+     "EL",
+     "Sojasauce"
+    ],
+    [
+     "2",
+     "EL",
+     "Reisessig"
+    ],
+    [
+     "1",
+     "TL",
+     "Zucker"
+    ],
+    [
+     "1",
+     "EL",
+     "Sesamöl"
+    ],
+    [
+     "1",
+     "TL",
+     "Gochugaru oder andere Chiliflocken"
+    ],
+    [
+     "1",
+     "EL",
+     "Sesam"
+    ]
+   ],
+   "schritte": [
+    "Die Salatgurken in dünne Scheiben schneiden, mit dem Salz mischen und 15 Minuten ziehen lassen. Danach gut ausdrücken.",
+    "Den Sesam in einer Pfanne ohne Fett 3 Minuten rösten.",
+    "Frühlingszwiebeln in Ringe schneiden, den Knoblauch reiben. Beides mit Sojasauce, Reisessig, Zucker, Sesamöl und Gochugaru verrühren.",
+    "Gurken und Sauce mischen, den Sesam darüberstreuen und gleich servieren."
+   ],
+   "bausteine": [
+    {
+     "id": "b1",
+     "titel": "Gurken salzen und ausdrücken",
+     "text": "Die Salatgurken in dünne Scheiben schneiden, mit dem Salz mischen und 15 Minuten ziehen lassen. Danach gut ausdrücken.",
+     "zutaten": [
+      {
+       "nr": 1,
+       "anteil": ""
+      },
+      {
+       "nr": 2,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Ausgedrückte Gurkenscheiben",
+     "aktiv_min": 8,
+     "warten_min": 15,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 4,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b2",
+     "titel": "Sesam für den Gurkensalat rösten",
+     "text": "Den Sesam in einer Pfanne ohne Fett 3 Minuten rösten.",
+     "zutaten": [
+      {
+       "nr": 10,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Gerösteter Sesam",
+     "aktiv_min": 3,
+     "warten_min": 0,
+     "geraet": "herd",
+     "temp_c": 0,
+     "haltbar_std": 4,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b3",
+     "titel": "Sesamsauce rühren",
+     "text": "Frühlingszwiebeln in Ringe schneiden, den Knoblauch reiben. Beides mit Sojasauce, Reisessig, Zucker, Sesamöl und Gochugaru verrühren.",
+     "zutaten": [
+      {
+       "nr": 3,
+       "anteil": ""
+      },
+      {
+       "nr": 4,
+       "anteil": ""
+      },
+      {
+       "nr": 5,
+       "anteil": ""
+      },
+      {
+       "nr": 6,
+       "anteil": ""
+      },
+      {
+       "nr": 7,
+       "anteil": ""
+      },
+      {
+       "nr": 8,
+       "anteil": ""
+      },
+      {
+       "nr": 9,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Sauce für den Gurkensalat",
+     "aktiv_min": 7,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 24,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b4",
+     "titel": "Gurkensalat anmachen",
+     "text": "Ausgedrückte Gurkenscheiben und Sauce mischen, den gerösteten Sesam darüberstreuen und gleich servieren.",
+     "zutaten": [],
+     "vorprodukte": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "ergebnis": "Gurkensalat",
+     "aktiv_min": 3,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 0,
+     "aufwaermen_min": 0
+    }
+   ],
+   "stand": "6c57998903417a134848458e67653bc2f96f66f1b4cc261137341ce4bf38fb86"
+  },
+  {
+   "titel": "Erdnusseintopf mit Süßkartoffeln",
+   "portionen": 4,
+   "tags": [
+    "suppe_eintopf",
+    "hauptgericht",
+    "afrikanisch",
+    "vegan",
+    "vegetarisch",
+    "laktosefrei",
+    "glutenfrei",
+    "herd",
+    "one_pot",
+    "meal_prep",
+    "moderat"
+   ],
+   "zutaten": [
+    [
+     "2",
+     "",
+     "Zwiebeln"
+    ],
+    [
+     "3",
+     "",
+     "Knoblauchzehen"
+    ],
+    [
+     "30",
+     "g",
+     "Ingwer"
+    ],
+    [
+     "1",
+     "",
+     "rote Chili"
+    ],
+    [
+     "2",
+     "EL",
+     "Erdnussöl"
+    ],
+    [
+     "2",
+     "EL",
+     "Tomatenmark"
+    ],
+    [
+     "600",
+     "g",
+     "Süßkartoffeln"
+    ],
+    [
+     "400",
+     "g",
+     "gehackte Tomaten"
+    ],
+    [
+     "150",
+     "g",
+     "Erdnussmus, ungesüßt"
+    ],
+    [
+     "700",
+     "ml",
+     "Gemüsebrühe"
+    ],
+    [
+     "200",
+     "g",
+     "Spinat"
+    ],
+    [
+     "50",
+     "g",
+     "Erdnüsse, geröstet"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ]
+   ],
+   "schritte": [
+    "Zwiebeln, Knoblauch, Ingwer und Chili fein hacken. Die Süßkartoffeln schälen und in 2 cm große Würfel schneiden.",
+    "Das Erdnussöl in einem großen Topf erhitzen und die Zwiebeln darin 6 Minuten braten. Knoblauch, Ingwer, Chili und Tomatenmark 2 Minuten mitbraten.",
+    "Süßkartoffeln, gehackte Tomaten und Gemüsebrühe dazugeben und 20 Minuten köcheln lassen, bis die Süßkartoffeln weich sind.",
+    "Das Erdnussmus mit einer Kelle heißer Brühe glatt rühren und unter den Eintopf heben. Weitere 5 Minuten leise köcheln, dabei umrühren, es setzt leicht an.",
+    "Den Spinat unterheben, bis er zusammenfällt, mit Salz abschmecken und die Erdnüsse darüberstreuen."
+   ]
+  },
+  {
+   "titel": "Pasta e ceci: Nudeln mit Kichererbsen",
+   "portionen": 4,
+   "tags": [
+    "hauptgericht",
+    "italienisch",
+    "vegetarisch",
+    "herd",
+    "one_pot",
+    "pasta_nudeln",
+    "huelsenfruechte",
+    "feierabend",
+    "schnell",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "1",
+     "",
+     "Zwiebel"
+    ],
+    [
+     "2",
+     "",
+     "Knoblauchzehen"
+    ],
+    [
+     "1",
+     "Zweig",
+     "Rosmarin"
+    ],
+    [
+     "4",
+     "EL",
+     "Olivenöl"
+    ],
+    [
+     "2",
+     "EL",
+     "Tomatenmark"
+    ],
+    [
+     "500",
+     "g",
+     "Kichererbsen, gekocht"
+    ],
+    [
+     "900",
+     "ml",
+     "Gemüsebrühe"
+    ],
+    [
+     "250",
+     "g",
+     "kurze Nudeln"
+    ],
+    [
+     "50",
+     "g",
+     "Parmesan"
+    ],
+    [
+     "",
+     "",
+     "Salz"
+    ],
+    [
+     "",
+     "",
+     "Pfeffer"
+    ]
+   ],
+   "schritte": [
+    "Zwiebel, Knoblauch und Rosmarinnadeln fein hacken und im Olivenöl 5 Minuten sanft dünsten. Das Tomatenmark 1 Minute mitrösten.",
+    "Die Kichererbsen dazugeben, die Gemüsebrühe angießen und 10 Minuten köcheln lassen. Eine Kelle davon pürieren und zurück in den Topf geben.",
+    "Die Nudeln hineingeben und unter Rühren etwa 10 Minuten garen, bis sie bissfest sind. Bei Bedarf heißes Wasser nachgießen.",
+    "Mit Salz und Pfeffer abschmecken und den Parmesan darüberreiben."
+   ]
+  },
+  {
+   "titel": "Apfelstreusel aus der Form",
+   "portionen": 6,
+   "tags": [
+    "dessert",
+    "kuchen_torte",
+    "deutsch",
+    "vegetarisch",
+    "ofen",
+    "comfort_food",
+    "herbst",
+    "moderat",
+    "level_anfaenger"
+   ],
+   "zutaten": [
+    [
+     "1",
+     "kg",
+     "Äpfel"
+    ],
+    [
+     "1",
+     "",
+     "Zitrone"
+    ],
+    [
+     "1",
+     "TL",
+     "Zimt"
+    ],
+    [
+     "180",
+     "g",
+     "Zucker"
+    ],
+    [
+     "250",
+     "g",
+     "Mehl"
+    ],
+    [
+     "150",
+     "g",
+     "Butter, kalt"
+    ],
+    [
+     "50",
+     "g",
+     "Haferflocken"
+    ],
+    [
+     "1",
+     "Prise",
+     "Salz"
+    ]
+   ],
+   "schritte": [
+    "Den Ofen auf 180 °C vorheizen. Die Äpfel schälen, entkernen und in Spalten schneiden. Mit dem Saft der Zitrone, Zimt und 50 g Zucker mischen und in eine Auflaufform geben.",
+    "Mehl, Haferflocken, 130 g Zucker und Salz mischen. Die Butter in Würfeln dazugeben und mit den Fingern zu groben Streuseln reiben.",
+    "Die Streusel über die Äpfel geben und 40 Minuten backen, bis sie goldbraun sind und der Saft am Rand blubbert.",
+    "Vor dem Servieren 10 Minuten abkühlen lassen."
+   ],
+   "bausteine": [
+    {
+     "id": "b1",
+     "titel": "Äpfel in die Form schichten",
+     "text": "Die Äpfel schälen, entkernen und in Spalten schneiden. Mit dem Saft der Zitrone, Zimt und 50 g Zucker mischen und in eine Auflaufform geben.",
+     "zutaten": [
+      {
+       "nr": 1,
+       "anteil": ""
+      },
+      {
+       "nr": 2,
+       "anteil": ""
+      },
+      {
+       "nr": 3,
+       "anteil": ""
+      },
+      {
+       "nr": 4,
+       "anteil": "50 g"
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Gewürzte Äpfel",
+     "aktiv_min": 15,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 24,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b2",
+     "titel": "Streusel reiben",
+     "text": "Mehl, Haferflocken, 130 g Zucker und Salz mischen. Die Butter in Würfeln dazugeben und mit den Fingern zu groben Streuseln reiben.",
+     "zutaten": [
+      {
+       "nr": 4,
+       "anteil": "130 g"
+      },
+      {
+       "nr": 5,
+       "anteil": ""
+      },
+      {
+       "nr": 6,
+       "anteil": ""
+      },
+      {
+       "nr": 7,
+       "anteil": ""
+      },
+      {
+       "nr": 8,
+       "anteil": ""
+      }
+     ],
+     "vorprodukte": [],
+     "ergebnis": "Rohe Streusel",
+     "aktiv_min": 10,
+     "warten_min": 0,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 24,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b3",
+     "titel": "Apfelstreusel backen",
+     "text": "Die Streusel über die gewürzten Äpfel geben und bei 180 °C 40 Minuten backen, bis sie goldbraun sind und der Saft am Rand blubbert.",
+     "zutaten": [],
+     "vorprodukte": [
+      "b1",
+      "b2"
+     ],
+     "ergebnis": "Gebackener Apfelstreusel",
+     "aktiv_min": 3,
+     "warten_min": 40,
+     "geraet": "ofen",
+     "temp_c": 180,
+     "haltbar_std": 2,
+     "aufwaermen_min": 0
+    },
+    {
+     "id": "b4",
+     "titel": "Apfelstreusel abkühlen lassen",
+     "text": "Den Apfelstreusel vor dem Servieren 10 Minuten abkühlen lassen.",
+     "zutaten": [],
+     "vorprodukte": [
+      "b3"
+     ],
+     "ergebnis": "Apfelstreusel aus der Form",
+     "aktiv_min": 1,
+     "warten_min": 10,
+     "geraet": "keins",
+     "temp_c": 0,
+     "haltbar_std": 1,
+     "aufwaermen_min": 0
+    }
+   ],
+   "stand": "c883dc37705eacabf203cfd1e000c10cabe858b2dc45ced29c94deb94ad2272a"
+  }
+ ],
+ "menues": [
+  {
+   "titel": "Ein Abend für Freunde",
+   "personen": 6,
+   "gaenge": [
+    [
+     "Vorspeise",
+     0
+    ],
+    [
+     "Hauptgang",
+     3
+    ],
+    [
+     "Beilage",
+     4
+    ],
+    [
+     "Dessert",
+     7
+    ]
+   ],
+   "notizen": "Die Suppe lässt sich am Vortag kochen. Streusel und Äpfel können vorbereitet im Kühlschrank warten und backen, während ihr esst."
+  }
+ ]
+}
