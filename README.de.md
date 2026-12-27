@@ -59,7 +59,7 @@ Ab Werk nur, wer ein Konto hat (`LESEN=konto`). Übernommene Texte und Fotos sin
 Version 1.0.0. Ein Freundeskreis benutzt es, und für ihn ist es gebaut. Das heißt:
 
 - Oberfläche, Tags und Zielsprache der Rezepte sind Deutsch. Eine Übersetzung gibt es nicht.
-- Ein Skript prüft das Paket vom ersten Start bis zur zurückgespielten Sicherung ([tests/paket.py](tests/paket.py)), auf ARM mit Docker 29. Die KI spielt dabei eine Attrappe: Wie gut Rezepte gelesen werden, hängt von deinem Modell ab.
+- Ein Skript prüft das Paket vom ersten Start bis zur zurückgespielten Sicherung ([tests/paket.py](tests/paket.py)), auf ARM und amd64. Die KI spielt dabei eine Attrappe: Wie gut Rezepte gelesen werden, hängt von deinem Modell ab.
 - Zertifikate, Sicherung und Aktualisierung haben bisher wenige Menschen ausprobiert. Heb eine Kopie deiner Sicherungen woanders auf.
 - Wer ein Konto hat, kann jedes Rezept ändern. Rollen gibt es nicht.
 - Nährwerte sind aus rohen Zutaten geschätzt.

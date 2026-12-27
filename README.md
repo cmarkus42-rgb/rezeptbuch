@@ -59,7 +59,7 @@ By default only people with an account (`LESEN=konto`). Recipes and photos taken
 Version 1.0.0. One circle of friends uses it, and it was built for them. What that means:
 
 - The interface, the tags and the target language of recipes are German. There is no translation.
-- The package is tested from start to restored backup by a script ([tests/paket.py](tests/paket.py)) on ARM with Docker 29. The script plays the AI with a stand-in, so how well recipes are read depends on your model.
+- The package is tested from start to restored backup by a script ([tests/paket.py](tests/paket.py)) on ARM and amd64. The script plays the AI with a stand-in, so how well recipes are read depends on your model.
 - Certificates, backups and updates have been tried by few people so far. Keep a copy of your backups elsewhere.
 - Every person with an account can edit every recipe. There are no roles.
 - Nutrition values are estimates from raw ingredients.
