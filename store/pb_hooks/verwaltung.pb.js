@@ -19,6 +19,11 @@ $app.rootCmd.addCommand(new Command({
 }));
 
 $app.rootCmd.addCommand(new Command({
+  use: "kochschule <laden|entfernen>",
+  short: "Techniken und Grundrezepte",
+  run: (cmd, args) => { require(`${__hooks}/verwaltung.js`).kochschule(args); },
+}));
+$app.rootCmd.addCommand(new Command({
   use: "sicherung <name.zip>",
   short: "Datenbank und Bilder jetzt sichern",
   run: (cmd, args) => { require(`${__hooks}/verwaltung.js`).sicherung(args); },
@@ -39,10 +44,10 @@ onRecordsListRequest(nurKonto, "recipes", "menues", "symbole");
 onRecordViewRequest(nurKonto, "recipes", "menues", "symbole");
 onRealtimeSubscribeRequest(nurKonto);
 
-// Im Paket verwaltet man die Datenbank nur auf dem Rechner selbst. Das Tor sperrt die Pfade; hier zählt, welche Sammlung
+// Die Datenbank verwaltet man nur auf dem Rechner selbst oder durch einen Tunnel. Das Tor sperrt die Pfade; hier zählt, welche Sammlung
 // gemeint ist: PocketBase nimmt sie auch über ihre Kennung an (pbc_…), und daran käme eine Pfadsperre vorbei.
 routerUse((e) => {
-  if ($os.getenv("REZEPTBUCH_PAKET") === "1" && e.request.header.get("X-Forwarded-For")) {
+  if (e.request.header.get("X-Forwarded-For")) {
     if (e.hasSuperuserAuth()) throw new NotFoundError();
     const m = /^\/api\/collections\/([^/]+)/i.exec(e.request.url.path);
     if (m) {

@@ -7,6 +7,7 @@ import { fuerPersonen } from '../bilderbuch/einkauf';
 import { geordnet, seite, type Eintrag } from '../bilderbuch/recherche';
 import { thema } from '../bilderbuch/rechercheText';
 import { DAUER, menge, schritte } from '../bilderbuch/rezept';
+import { KAPITEL } from '../bilderbuch/schule';
 import { suche } from '../bilderbuch/sammlung';
 import { FACH, tagName } from '../bilderbuch/tags';
 import { Hinweis, type Werkzeug } from './protokoll';
@@ -56,11 +57,11 @@ export const WERKZEUGE: W[] = [
     description: 'Sucht in Titeln, Zutaten und Tags. Ohne Angaben kommen alle Rezepte, die neuesten zuerst, 24 je Seite. Mehrere Wörter müssen alle vorkommen.',
     inputSchema: objekt({ text: { type: 'string', maxLength: 100, description: 'Suchwörter, etwa „kürbis kokos“' }, tags: { ...TAGS, description: `Tags aus demselben Fach erweitern die Auswahl, aus verschiedenen Fächern engen sie ein. ${FAECHER}` }, seite: { type: 'integer', minimum: 1, maximum: 1000 } }),
     async tu(ein, k) {
-      const p = new URLSearchParams({ q: ein.text ?? '', seite: String(ein.seite ?? 1) });
+      const p = new URLSearchParams({ q: ein.text ?? '', seite: String(ein.seite ?? 1), alles: '1' });
       for (const t of ein.tags ?? []) p.append('tag', t);
       const e = await suche(p);
       if (e.fehler) throw new Error('Sammlung nicht erreichbar');
-      return { treffer: e.gesamt, seite: e.anfrage.seite, seiten: e.seiten, rezepte: e.karten.map((r) => ({ id: r.id, titel: [r.haupt, r.unter].filter(Boolean).join(' '), ...(r.dauer && { dauer: DAUER[r.dauer] }), ...(r.kalorien && { kcal_je_portion: r.kalorien }), vegetarisch: r.fleischlos, link: link(k, r) })) };
+      return { treffer: e.gesamt, seite: e.anfrage.seite, seiten: e.seiten, rezepte: e.karten.map((r) => ({ id: r.id, titel: [r.haupt, r.unter].filter(Boolean).join(' '), ...(r.dauer && { dauer: DAUER[r.dauer] }), ...(r.kalorien && { kcal_je_portion: r.kalorien }), vegetarisch: r.fleischlos, ...(r.kapitel && { grundrezept: true }), link: link(k, r) })) };
     },
   },
   {
@@ -127,6 +128,7 @@ export const WERKZEUGE: W[] = [
       schritte: { type: 'array', minItems: 1, maxItems: 60, items: text('Ein Arbeitsschritt mit Mengen, Zeiten („20 Minuten“) und Temperaturen („180 °C“)', 3000) },
       tags: { ...TAGS, description: `Passende Tags. ${FAECHER}` }, kalorien: { type: 'integer', minimum: 1, maximum: 5000, description: 'kcal je Portion, geschätzt; weglassen, wenn unklar' },
       quelle: { type: 'string', maxLength: 500, pattern: '^https?://', description: 'Adresse, von der das Rezept stammt' },
+      kapitel: { type: 'string', enum: KAPITEL.map(([k]) => k), description: `Nur für Grundrezepte, auf die andere Gerichte bauen und die die Person in der Kochschule haben will: ${KAPITEL.map(([k, n]) => `${k} = ${n}`).join(', ')}` },
     }, ['titel', 'portionen', 'zutaten', 'schritte']),
     async tu(ein, k) {
       const titel = sauber(ein.titel), pb = k.pb;
@@ -138,7 +140,7 @@ export const WERKZEUGE: W[] = [
         if (alt) throw new Hinweis(alt.geloescht ? `Von dieser Adresse liegt „${alt.titel}“ im Papierkorb: ${k.basis}/papierkorb` : `Von dieser Adresse gibt es schon „${alt.titel}“: ${link(k, alt)}`);
       }
       const zutaten: Ingredient[] = ein.zutaten.map((z: any) => { const [m, e, n] = [z.menge, z.einheit, z.zutat].map(sauber); return { menge: m || null, einheit: e || null, zutat: n, rohtext: [m, e, n].filter(Boolean).join(' ') }; });
-      const r = await pb.collection('recipes').create({ titel, portionen: ein.portionen, zutaten, schritte: ein.schritte.map((s: string) => s.trim()), tags: [...new Set(ein.tags ?? [])], quell_typ: 'manual', ...(ein.kalorien && { kalorien: ein.kalorien }), ...(ein.quelle && { quell_url: ein.quelle }) });
+      const r = await pb.collection('recipes').create({ titel, portionen: ein.portionen, zutaten, schritte: ein.schritte.map((s: string) => s.trim()), tags: [...new Set(ein.tags ?? [])], quell_typ: 'manual', ...(ein.kalorien && { kalorien: ein.kalorien }), ...(ein.quelle && { quell_url: ein.quelle }), ...(ein.kapitel && { kapitel: ein.kapitel }) });
       return { angelegt: true, id: r.id, titel, link: link(k, r) };
     },
   },

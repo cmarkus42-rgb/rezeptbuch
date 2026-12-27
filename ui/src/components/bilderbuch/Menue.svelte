@@ -53,7 +53,7 @@
         <h2>{gang}</h2>
         {#if rezept}
           {@const [haupt, unter] = titelTeile(rezept.titel)}
-          <a class="karte" href="/rezept/{rezept.id}" style={farbe(rezept.id)}>{@html stillleben(darsteller(rezept, bilder))}<strong>{haupt}</strong><span>{unter}</span></a>
+          <a class="karte" href="/rezept/{rezept.id}" style={farbe(rezept.id, rezept.kapitel)}>{@html stillleben(darsteller(rezept, bilder))}<strong>{haupt}</strong><span>{unter}</span></a>
         {:else}<p class="leer">Dieses Rezept gibt es nicht mehr.</p>{/if}
       </li>
     {/each}

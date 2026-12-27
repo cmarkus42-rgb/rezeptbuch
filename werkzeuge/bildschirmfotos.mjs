@@ -1,5 +1,5 @@
 // Macht die Bildschirmfotos für README und Website aus einem laufenden Rezeptbuch mit Beispielen.
-//   ./buch konto anlegen anna && ./buch beispiele laden && ./buch warenkunde
+//   ./buch konto anlegen anna && ./buch beispiele laden && ./buch warenkunde && ./buch kochschule laden
 //   cd ui && npm ci && cd .. && node werkzeuge/bildschirmfotos.mjs http://localhost:8480 anna <passwort>
 // Prüft nebenbei, dass jede Seite ohne Fehler in der Konsole lädt.
 import { mkdirSync } from 'node:fs';
@@ -48,6 +48,8 @@ await gehe(t, '/rezept/beispielr000001'); await foto(t, 'rezept');
 await gehe(t, '/menue/beispielm000000'); await foto(t, 'menue');
 await gehe(t, '/menue/beispielm000000/ablauf'); await t.locator('.ab-gaenge').evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().bottom + scrollY + 14)); await foto(t, 'ablauf');
 await gehe(t, '/rezept/beispielr000001/kochansicht'); await foto(t, 'kochen');
+await gehe(t, '/kochschule'); await t.locator('#fonds').evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 96)); await t.waitForTimeout(300); await foto(t, 'kochschule');
+await gehe(t, '/kochschule'); await t.getByRole('button', { name: /^Ablöschen/ }).click(); await t.getByRole('dialog').getByRole('heading').first().waitFor(); await t.waitForTimeout(500); await foto(t, 'technik');
 await gehe(t, '/rezept/neu');
 await gehe(t, '/einkauf'); await gehe(t, '/woche'); await gehe(t, '/papierkorb'); await gehe(t, '/ich');
 const d = await angemeldet('tablet', true);

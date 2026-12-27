@@ -19,6 +19,7 @@ nano .env                       # SEITE_URL=https://rezepte.example.org
 ./buch start                    # baut beim ersten Mal, danach dauert es Sekunden
 ./buch konto anlegen anna       # dein Konto; das Passwort steht in der Ausgabe
 ./buch warenkunde               # Warenkunde zu 68 Zutaten
+./buch kochschule laden         # 109 Techniken und 100 Grundrezepte
 ./buch beispiele laden          # wer mag: acht Rezepte und ein Menü
 ```
 
@@ -63,7 +64,7 @@ Der Befehl prüft die Datei, fragt nach und sichert den jetzigen Stand, bevor er
 ./buch aktualisieren
 ```
 
-Sichert, holt die neue Fassung, baut neu und startet. Änderungen an der Datenbank laufen von selbst. Was neu ist, steht in [CHANGELOG.md](../CHANGELOG.md). Zurück geht es mit der Sicherung und der alten Fassung: `git checkout <fassung>`, `docker compose up -d --build`, dann zurückspielen.
+Sichert, holt die neue Fassung, baut neu und startet. Änderungen an der Datenbank laufen von selbst. Neue Inhalte lädst du danach mit `./buch kochschule laden` und `./buch warenkunde`. Grundrezepte, die ihr geändert oder in den Papierkorb gelegt habt, bleiben dabei, wie sie sind. `./buch kochschule entfernen` nimmt alle mitgelieferten wieder heraus, auch geänderte. Was neu ist, steht in [CHANGELOG.md](../CHANGELOG.md). Zurück geht es mit der Sicherung und der alten Fassung: `git checkout <fassung>`, `docker compose up -d --build`, dann zurückspielen.
 
 ## Hinter einem eigenen Proxy
 

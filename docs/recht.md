@@ -20,6 +20,10 @@ Für einen rein privaten Kreis gilt die DSGVO nach ihrem Artikel 2 meist nicht. 
 
 Ein privates Buch nur für Freunde braucht in der Regel keins. Bei einem offen lesbaren Buch solltest du das prüfen. Das Paket bringt keine Seite dafür mit.
 
+## Haltbarmachen und Lebensmittelsicherheit
+
+Die Kochschule erklärt auch Einkochen, Einlegen und Pökeln. Dabei können Fehler krank machen. Die Hinweise nennen ihre Quellen, sind aber keine amtliche Beratung; im Zweifel gilt, was etwa das Bundesinstitut für Risikobewertung (BfR) empfiehlt.
+
 ## Nährwerte
 
 Die Angaben sind aus den Zutaten geschätzt und taugen nicht für medizinische Zwecke. Die Quellenangabe neben den Nährwerten muss stehen bleiben, das verlangt die Lizenz des Bundeslebensmittelschlüssels (CC BY 4.0).

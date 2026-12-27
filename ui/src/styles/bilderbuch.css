@@ -176,6 +176,7 @@ b { font-weight: 700; }
 .wahl label:focus-within { outline: 4px solid var(--fokus); outline-offset: 2px; }
 .wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .wahl .ic { width: 23px; height: 23px; }
+.f-wohin, .f-kapitel { flex-wrap: wrap; } .f-wohin + .ohne-bild { margin-top: 12px; } .f-kapitel { margin-top: 12px; }
 .n-name { display: grid; gap: 6px; font-size: 17px; }
 .n-los { display: flex; flex-wrap: wrap; gap: 10px; }
 .text-kn { min-height: 48px; padding: 8px 22px; border-radius: 24px; font-weight: 600; background: var(--tag-bg); }
@@ -401,6 +402,28 @@ a.text-kn { display: inline-grid; place-items: center; text-decoration: none; } 
 .r-waren { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 8px; }
 .r-waren button { display: grid; justify-items: center; align-content: start; gap: 4px; width: 100%; min-height: 48px; text-align: center; font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; } .r-waren .z { width: 54px; }
 .f .f-nach { margin-top: 14px; } .f-nach { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-align: left; } .f-nach .ic { width: 26px; height: 26px; flex: none; }
+
+/* ---------- Kochschule ---------- */
+.karte, .a-bild, .a-kochen { background-image: var(--karo, none); background-size: 24px 24px; }
+.technik-wort { display: inline; text-decoration: underline dotted; text-decoration-thickness: .1em; text-underline-offset: .2em; }
+.technik-wort:hover { text-decoration-style: solid; }
+.technik .t-kurz { font-size: 23px; line-height: 1.35; }
+.t-liste { display: grid; gap: 14px; } .t-liste.so { counter-reset: so; }
+.t-liste.so > li { counter-increment: so; display: grid; grid-template-columns: 34px minmax(0, 1fr); } .t-liste.so > li::before { content: counter(so); font: 400 24px/1.2 var(--serife); }
+.a-kapitel { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 18px; text-underline-offset: .2em; } .a-kapitel + h1 { margin-top: 4px; }
+.ks-kurz { font-size: 17.5px; line-height: 1.3; }
+.ks-gruss { font-size: 23px; margin-bottom: 20px; } .ks-wege { display: flex; flex-wrap: wrap; gap: 10px; }
+.ks-seite section { margin-top: 44px; scroll-margin-top: 96px; } .ks-seite h2 { font: 400 32px/1.15 var(--serife); margin-bottom: 16px; } .ks-seite h3 { font-size: 20px; font-weight: 600; margin: 22px 0 6px; }
+.ks-seite .ks-kapitel { font: 400 27px/1.15 var(--serife); margin: 0 0 16px; }
+.ks-wechsel { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; margin: 0 -8px; padding: 10px 8px; background: var(--grund); }
+.ks-wechsel a { flex: 0 1 260px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 6px 16px; border-radius: 30px; background: var(--linie); font: 400 23px/1.1 var(--serife); text-decoration: none; } .ks-wechsel a.an { background: var(--text); color: var(--flaeche); } .ks-wechsel svg { width: 38px; height: 38px; flex: none; }
+@media (max-width: 640px) { .ks-wechsel a { flex: 1 1 0; min-width: 0; min-height: 52px; gap: 7px; padding: 6px 8px; font-size: 18px; } .ks-wechsel svg { width: 28px; height: 28px; } }
+.ks-techniken ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 4px 30px; }
+.ks-technik { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; min-height: 84px; padding: 10px 0; font-size: 18px; line-height: 1.3; } .ks-technik b { display: block; font: 400 23px/1.2 var(--serife); }
+.l-teil { margin-top: 36px; } .l-teil h2 { font: 400 27px/1.2 var(--serife); margin-bottom: 12px; } .l-teil ul { display: grid; gap: 12px; } .l-teil li { max-width: 38em; line-height: 1.5; }
+.l-q { display: inline-block; vertical-align: super; font-size: 14px; line-height: 1; padding: 4px 6px; color: var(--muted); }
+.a-schritte + .l-teil { border-top: 1.5px solid var(--linie); padding-top: 30px; margin-top: 18px; }
+.l-quellen { margin: 32px 0; font-size: 17px; color: var(--muted); } .l-quellen summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-weight: 600; } .l-quellen ol { list-style: decimal; padding-left: 28px; display: grid; gap: 6px; } .l-quellen a { overflow-wrap: anywhere; } .l-quellen blockquote { margin: 4px 0 6px; font-style: italic; overflow-wrap: anywhere; } .l-quellen p { margin-top: 12px; max-width: 42em; }
 
 /* Wünsche und Fehler */
 .m-liste li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-top: 1.5px solid var(--linie); }

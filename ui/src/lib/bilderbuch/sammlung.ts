@@ -1,7 +1,7 @@
 // Hält die Sammlung auf dem Server im Speicher, damit Suche und Tag-Zahlen auch bei tausenden Rezepten sofort da sind.
 import { pb } from '../pocketbase';
 import type { Recipe } from '../pocketbase';
-import { glatt, lies, werteAus, type Eintrag, type Ergebnis } from './auswahl';
+import { glatt, lies, werteAus, type Eintrag, type Karte, type Ergebnis } from './auswahl';
 import { naehrwerte, rundeKcal } from './naehrwerte';
 import { darsteller, dauer, titelTeile, type Bilder } from './rezept';
 import { FACH_VON, tagName } from './tags';
@@ -24,7 +24,7 @@ async function jetzigerStand(): Promise<string> {
 async function lade(neu: string) {
   const alles = { batch: 500, requestKey: null };
   const [rezepte, symbole] = await Promise.all([
-    pb.collection('recipes').getFullList<Recipe>({ ...alles, fields: 'id,titel,zutaten,schritte,portionen,tags,kalorien,created' }),
+    pb.collection('recipes').getFullList<Recipe>({ ...alles, fields: 'id,titel,zutaten,schritte,portionen,tags,kalorien,created,kapitel,lehre.kurz' }),
     pb.collection('symbole').getFullList<{ zutat: string; bild: string }>({ ...alles, fields: 'zutat,bild' }).catch(() => []),
   ]);
   const bilder: Bilder = Object.fromEntries(symbole.map((s) => [s.zutat, s.bild || null]));
@@ -35,7 +35,7 @@ async function lade(neu: string) {
       if (tags.has('vegan')) tags.add('vegetarisch');
       const [haupt, unter] = titelTeile(r.titel);
       return {
-        karte: { id: r.id, haupt, unter, dauer: dauer([...tags]), kalorien: r.kalorien || rundeKcal(naehrwerte(r, bilder)?.je.kcal ?? 0), fleischlos: tags.has('vegetarisch'), bilder: darsteller(r, bilder) },
+        karte: { id: r.id, haupt, unter, dauer: dauer([...tags]), kalorien: r.kalorien || rundeKcal(naehrwerte(r, bilder)?.je.kcal ?? 0), fleischlos: tags.has('vegetarisch'), bilder: darsteller(r, bilder), ...(r.kapitel && { kapitel: r.kapitel, lehre: r.lehre?.kurz ?? '' }) },
         tags,
         text: glatt([r.titel, ...(r.zutaten ?? []).map((z) => z.zutat), ...[...tags].map(tagName)].join(' ')),
       };
@@ -55,4 +55,10 @@ export async function suche(p: URLSearchParams): Promise<Ergebnis> {
     if (!eintraege.length) return { ...werteAus([], anfrage), fehler: true };
   }
   return werteAus(eintraege, anfrage);
+}
+
+/** Alle Grundrezepte der Kochschule nach Namen; null, wenn die Sammlung nicht erreichbar ist. */
+export async function grundrezepte(): Promise<Karte[] | null> {
+  try { await aktuell(); } catch { if (!eintraege.length) return null; }
+  return eintraege.filter((e) => e.karte.kapitel).map((e) => e.karte).sort((a, b) => a.haupt.localeCompare(b.haupt, 'de'));
 }

@@ -7,7 +7,7 @@ const alle = [...Object.values(HILFE).flat(), ...RUNDGANG];
 const quelle = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((f) => /\.(svelte|astro)$/.test(f) && !f.endsWith('Hilfe.svelte')).map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
 
 test('Jede Adresse hat ihre Erklärung', () => {
-  const w = { '/': 'sammlung', '/rezept/neu': 'neu', '/rezept/abc': 'rezept', '/rezept/abc/': 'rezept', '/rezept/abc/bearbeiten': 'aendern', '/rezept/abc/kochansicht': 'kochen', '/menue': 'menues', '/menue/x': 'menue', '/menue/x/ablauf': 'ablauf', '/woche': 'woche', '/einkauf': 'einkauf', '/ich': 'ich', '/oauth/verbinden': 'verbinden', '/gibtsnicht': null, '/rezept/a/anders': null };
+  const w = { '/': 'sammlung', '/rezept/neu': 'neu', '/rezept/abc': 'rezept', '/rezept/abc/': 'rezept', '/rezept/abc/bearbeiten': 'aendern', '/rezept/abc/kochansicht': 'kochen', '/menue': 'menues', '/menue/x': 'menue', '/menue/x/ablauf': 'ablauf', '/woche': 'woche', '/kochschule': 'kochschule', '/einkauf': 'einkauf', '/ich': 'ich', '/oauth/verbinden': 'verbinden', '/gibtsnicht': null, '/rezept/a/anders': null };
   for (const [p, s] of Object.entries(w)) assert.equal(seiteVon(p), s, p);
   assert.equal(seiteVon('/menue/x/ablauf', true), 'kochen');
   for (const [s, h] of Object.entries(HILFE)) assert.ok(h.length > 1 && !h[0].ziel, s);

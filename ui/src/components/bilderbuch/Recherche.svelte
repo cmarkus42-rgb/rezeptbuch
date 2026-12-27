@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { createEventDispatcher, onMount } from 'svelte';
-  import { pb } from '../../lib/pocketbase';
+  import { createEventDispatcher } from 'svelte';
   import { bildVon, kurz, svg, type Bilder } from '../../lib/bilderbuch/rezept';
   import { finde, geordnet, seite, type Eintrag } from '../../lib/bilderbuch/recherche';
   import { auftrag, google, thema, ware, type Art } from '../../lib/bilderbuch/rechercheText';
@@ -14,12 +13,10 @@
   export let merke: ((text: string) => Promise<void>) | null = null;
 
   const zu = createEventDispatcher<{ zu: void }>();
-  let art: Art = 'gericht', name = gericht, bild = '', eintrag: Eintrag | null = null, geladen = false, fehler = '', angemeldet = false;
+  let art: Art = 'gericht', name = gericht, bild = '', eintrag: Eintrag | null = null, geladen = false, fehler = '';
   let lauf = 0, gegeben = '', gemerkt = new Set<string>();
   const waren = [...new Map(zutaten.map((z) => [thema(ware(kurz(z))), { name: ware(kurz(z)), bild: z }] as const).filter(([k]) => k.length > 1)).values()];
   $: teile = geordnet(eintrag);
-
-  onMount(() => { angemeldet = pb.authStore.isValid; });
 
   function zurueck() { lauf++; art = 'gericht'; name = gericht; eintrag = null; fehler = gegeben = ''; }
   async function oeffne(n: string) {
@@ -58,7 +55,7 @@
         <ul class="r-liste">
           {#each t.aussagen as a}
             <li>
-              <div><p>{a.text}</p><details><summary>{seite(a.von)}</summary><blockquote>{a.zitat}</blockquote><a href={a.von.url} target="_blank" rel="noopener noreferrer nofollow">{a.von.titel}</a></details></div>
+              <div><p>{a.text}</p><details><summary>{seite(a.von)}</summary>{#if a.zitat}<blockquote>{a.zitat}</blockquote>{/if}<a href={a.von.url} target="_blank" rel="noopener noreferrer nofollow">{a.von.titel}</a></details></div>
               {#if merke}<Knopf icon={gemerkt.has(a.text) ? 'haken' : 'notiz'} name={gemerkt.has(a.text) ? 'Als Notiz gemerkt' : 'Als Notiz merken'} class="klein" disabled={gemerkt.has(a.text)} on:click={() => halte(a.text, seite(a.von))} />{/if}
             </li>
           {/each}
@@ -75,7 +72,7 @@
     </div>
     {#if gegeben}<p class="r-klein" role="status">{gegeben}</p>{/if}
 
-    {#if angemeldet && art === 'gericht' && waren.length}
+    {#if art === 'gericht' && waren.length}
       <h3>Warenkunde</h3>
       <ul class="r-waren">{#each waren as w}<li><button type="button" on:click={() => { bild = w.bild; void oeffne(w.name); }}>{@html svg(bildVon(w.bild, bilder))}<span>{w.name}</span></button></li>{/each}</ul>
     {/if}

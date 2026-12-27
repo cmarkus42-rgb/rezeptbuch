@@ -1,5 +1,5 @@
 // Der Teil der Warenkunde ohne Netz: Schlüssel, Überschriften und die Fragen für KI und Google.
-export type Art = 'gericht' | 'zutat';
+export type Art = 'gericht' | 'zutat' | 'technik';
 
 export const TEILE: [string, string][] = [['wissen', 'Gut zu wissen'], ['einkauf', 'Einkaufen und lagern'], ['zubereitung', 'Zubereiten'], ['tipp', 'Tipps']];
 

@@ -68,6 +68,32 @@ function beispiele(args) {
   console.log(n ? `${n} Beispielrezepte geladen. Weg damit: beispiele entfernen` : "Die Beispiele sind schon da.");
 }
 
+/** Grundrezepte legt der Befehl nur an, wo sie fehlen: Was der Kreis geändert oder in den Papierkorb gelegt hat, bleibt so. */
+function kochschule(args) {
+  const d = lies(`${__hooks}/../kochschule.json`), recherchen = $app.findCollectionByNameOrId("recherchen"), recipes = $app.findCollectionByNameOrId("recipes");
+  const technik = (tx, t) => { try { return tx.findFirstRecordByFilter("recherchen", "art = 'technik' && thema = {:t}", { t }); } catch (_) { return null; } };
+  const rezept = (tx, id) => { try { return tx.findRecordById("recipes", id); } catch (_) { return null; } };
+  if (!["laden", "entfernen"].includes(args[0])) schluss("Aufruf: kochschule laden|entfernen");
+  let n = 0;
+  $app.runInTransaction((tx) => {
+    for (const { thema: t, ergebnis } of d.techniken) {
+      const da = technik(tx, t);
+      if (args[0] === "entfernen") { if (da) tx.delete(da); continue; }
+      const r = da || new Record(recherchen);
+      r.load({ art: "technik", thema: t, stand: "fertig", ergebnis: { ...ergebnis, von: "katalog" } });
+      tx.save(r);
+    }
+    for (const werte of d.rezepte) {
+      const da = rezept(tx, werte.id);
+      if (args[0] === "entfernen") { if (da) { tx.delete(da); n++; } continue; }
+      if (da) continue;
+      const { id, ...felder } = werte, r = new Record(recipes);
+      r.load({ ...felder, quell_typ: "manual" }); r.set("id", id); tx.save(r); n++;
+    }
+  });
+  console.log(args[0] === "laden" ? `Kochschule geladen: ${d.techniken.length} Techniken, ${n} neue Grundrezepte. Weg damit: kochschule entfernen` : `Kochschule entfernt, darunter ${n} Grundrezepte.`);
+}
+
 const thema = (t) => t.replace(/[\\"'„“”‚‘’`]/g, "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 80).trim(); // wie norm() im Dienst
 function warenkunde(args) {
   const alle = lies(args[0] || `${__hooks}/../warenkunde.json`), sammlung = $app.findCollectionByNameOrId("recherchen");
@@ -88,14 +114,18 @@ function sicherung(args) {
   $app.createBackup(new Context(), args[0]);
 }
 
-/** Nur im fertigen Paket (REZEPTBUCH_PAKET=1): Sicherung, Adresse der Besucher hinter Caddy, Bremse gegen Passwortraten. */
+/** Im fertigen Paket (REZEPTBUCH_PAKET=1) Name, Adresse und Sicherung; dort und mit BREMSE=1 die Bremse gegen Passwortraten,
+ *  gezählt je Besucher, dessen Adresse Caddy nennt. */
 function einstellungen(app) {
-  if ($os.getenv("REZEPTBUCH_PAKET") !== "1") return;
+  const paket = $os.getenv("REZEPTBUCH_PAKET") === "1";
+  if (!paket && $os.getenv("BREMSE") !== "1") return;
   const s = app.settings(), vorher = JSON.stringify(s);
-  s.meta.appName = "Rezeptbuch";
-  s.meta.appURL = $os.getenv("SEITE_URL") || s.meta.appURL;
-  s.backups.cron = $os.getenv("SICHERUNG_ZEIT") || "";
-  s.backups.cronMaxKeep = parseInt($os.getenv("SICHERUNG_BEHALTEN") || "14", 10) || 14;
+  if (paket) {
+    s.meta.appName = "Rezeptbuch";
+    s.meta.appURL = $os.getenv("SEITE_URL") || s.meta.appURL;
+    s.backups.cron = $os.getenv("SICHERUNG_ZEIT") || "";
+    s.backups.cronMaxKeep = parseInt($os.getenv("SICHERUNG_BEHALTEN") || "14", 10) || 14;
+  }
   s.trustedProxy.headers = ["X-Forwarded-For"];
   s.trustedProxy.useLeftmostIP = false;
   s.rateLimits.enabled = true;
@@ -108,4 +138,4 @@ function einstellungen(app) {
   if (JSON.stringify(s) !== vorher) app.save(s);
 }
 
-module.exports = { sicherung, konto, beispiele, warenkunde, einstellungen };
+module.exports = { sicherung, konto, beispiele, warenkunde, kochschule, einstellungen };

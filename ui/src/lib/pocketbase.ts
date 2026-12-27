@@ -18,7 +18,10 @@ export interface Ingredient {
   rohtext: string;
 }
 
-export interface Recipe {
+/** Nur bei Grundrezepten der Kochschule gefüllt. */
+interface Kochschule { kapitel?: string; lehre?: import('./bilderbuch/schule').Lehre | null }
+
+export interface Recipe extends Kochschule {
   id: string;
   collectionId: string;
   collectionName: string;

@@ -40,3 +40,6 @@ test('Bildwörterbuch geht vor Wortregel, null heißt kein Bild', () => {
   assert.equal(bildVon('Zwiebel', { zwiebel: null }), 'teller');
   assert.equal(bildVon('Zwiebel', { zwiebel: 'gibtsnicht' }), 'zwiebel');
 });
+test('„Kein Salz“ und „ohne Öl“ brauchen keins', () => {
+  assert.deepEqual(kurzform({ zutaten: [z('25', 'g', 'Salz'), z('2', 'EL', 'Öl')], schritte: ['Kein Salz zugeben, ohne Öl rösten.', 'Mit Salz kochen.'] }), [[], ['25 g Salz']]);
+});

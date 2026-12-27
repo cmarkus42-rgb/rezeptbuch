@@ -94,6 +94,7 @@ def pruefe():
     soll("Erstes Konto meldet sich an", s, 200)
     A = anna["token"]
     soll("Beispiele und Warenkunde", ("8 Beispielrezepte" in buch("beispiele", "laden")[1], "68 Zutaten" in buch("warenkunde")[1]), (True, True))
+    soll("Kochschule laden", "109 Techniken, 100 neue" in buch("kochschule", "laden")[1], True)
 
     rezepte = "/api/collections/recipes/records"
     soll("Ohne Konto keine Daten", [ruf("GET", w)[0] for w in (rezepte, "/api/collections/menues/records", "/api/collections/symbole/records", "/sammlung.json", "/rezeptbuch.json")], [401] * 5)
@@ -188,6 +189,12 @@ def pruefe():
     k, h = formular({"ton": ("diktat.webm", "audio/webm", b"ton")})
     soll("Diktat", ruf("POST", "/ext/api/diktat", k, B, h)[0], 200)
     soll("Schlüssel geht mit", {x[1] for x in Attrappe.gesehen}, {"Bearer geheim"})
+    grund = f"{rezepte}?filter=(kapitel!='')&perPage=1"
+    eins = ruf("GET", grund, token=B)[1]["items"][0]
+    ruf("PATCH", f"{rezepte}/{eins['id']}", {"titel": "Unsere Fassung"}, token=B)
+    soll("Kochschule noch einmal laden lässt Geändertes stehen", (" 0 neue" in buch("kochschule", "laden")[1], ruf("GET", f"{rezepte}/{eins['id']}", token=B)[1]["titel"]), (True, "Unsere Fassung"))
+    soll("Kochschule: Seite und Techniken", ("Grundrezepte" in ruf("GET", "/kochschule")[1], ruf("GET", "/api/collections/recherchen/records?filter=(art='technik')&perPage=1", token=B)[1]["totalItems"]), (True, 109))
+    soll("Kochschule entfernen", ("100 Grundrezepte" in buch("kochschule", "entfernen")[1], ruf("GET", grund, token=B)[1]["totalItems"]), (True, 0))
     soll("Offen: lesen ohne Konto", ("Linsen" in ruf("GET", "/rezept/beispielr000000")[1], ruf("GET", rezepte)[0]), (True, 200))
     soll("Offen: schreiben nur mit Konto", ruf("POST", rezepte, {"titel": "x", "quell_typ": "manual"})[0], 400)
     soll("Beispiele wieder weg, Eigenes bleibt", ("8 Beispielrezepte" in buch("beispiele", "entfernen")[1], [x["titel"] for x in ruf("GET", rezepte)[1]["items"]]), (True, ["Bens Brot"]))

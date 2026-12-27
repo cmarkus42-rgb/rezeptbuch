@@ -14,12 +14,15 @@
   import { letzteFassung, wann, werWar, type Fassung } from '../../lib/bilderbuch/fassungen';
   import Dauer from './Dauer.svelte';
   import Fassungen from './Fassungen.svelte';
+  import { kapitelName } from '../../lib/bilderbuch/schule';
+  import Lehre from './Lehre.svelte';
   import Knopf from './Knopf.svelte';
   import type { Naehrwerte as Werte } from '../../lib/bilderbuch/naehrwerte';
   import Naehrwerte from './Naehrwerte.svelte';
   import Notizen from './Notizen.svelte';
   import Recherche from './Recherche.svelte';
   import SchrittText from './SchrittText.svelte';
+  import TechnikText from './TechnikText.svelte';
   import SchrittZutaten from './SchrittZutaten.svelte';
 
   export let rezept: Recipe;
@@ -81,11 +84,13 @@
 
 <div class="a-rezept" class:namen={$namenZeigen}>
   <section class="a-bild">
-    <div class="a-bild-o"><Knopf icon="zurueck" name="Alle Rezepte" href="/" /><Knopf icon="frage" name="Erklärungen" class="hilfe-kn" /></div>
+    <div class="a-bild-o"><Knopf icon="zurueck" name={rezept.kapitel ? 'Kochschule' : 'Alle Rezepte'} href={rezept.kapitel ? `/kochschule#${rezept.kapitel}` : '/'} /><Knopf icon="frage" name="Erklärungen" class="hilfe-kn" /></div>
     {@html stillleben(darsteller(rezept, bilder))}
     <div class="a-titel">
+      {#if rezept.kapitel}<a class="a-kapitel" href="/kochschule#{rezept.kapitel}">{kapitelName(rezept.kapitel)}</a>{/if}
       <h1>{haupt}</h1>
       {#if unter}<p>{unter}</p>{/if}
+      {#if rezept.lehre?.kurz}<p>{rezept.lehre.kurz}</p>{/if}
       <ul class="angaben">
         {#if lang}<li title="Dauer: {DAUER[lang]}"><Dauer stufe={lang} /><span>{DAUER[lang]}</span></li>{/if}
         {#if naehr}<li><button type="button" class="a-kcal" title="Nährwerte je Portion" aria-haspopup="dialog" on:click={() => (naehrOffen = true)}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.flamme} /></svg><span>{rezept.kalorien || `≈ ${Math.round(naehr.je.kcal / 10) * 10}`}<small>&nbsp;kcal</small></span></button></li>
@@ -125,18 +130,22 @@
 
     {#key notizStand}<Notizen rezeptId={rezept.id} begriffe={(rezept.zutaten ?? []).map((z) => kurz(z.zutat))} />{/key}
 
+    {#if rezept.lehre}<Lehre lehre={rezept.lehre} arten={['kern']} />{/if}
+
     <ol class="a-schritte">
       {#each alleSchritte as s, i}
         <li>
           <span>{i + 1}</span>
           <div>
-            {#if s.kopf}<h2>{s.kopf}</h2>{/if}
+            {#if s.kopf}<h2><TechnikText text={s.kopf} /></h2>{/if}
             {#if s.zutaten.length}<SchrittZutaten schritt={s} faktor={f} class="a-dazu" />{/if}
             <p><SchrittText schritt={s} nr={i} rezeptId={rezept.id} titel={haupt} /></p>
           </div>
         </li>
       {/each}
     </ol>
+
+    {#if rezept.lehre}<Lehre lehre={rezept.lehre} arten={['zeichen', 'rettung', 'weiter', 'vorrat']} quellen />{/if}
 
     <footer class="a-fuss">
       <TagManager rezeptId={rezept.id} bind:tags={alleTags} bind:stand={rezept.updated} />
@@ -152,7 +161,7 @@
   </section>
 </div>
 
-{#if rechercheOffen}<Recherche gericht={haupt} zutaten={(rezept.zutaten ?? []).map((z) => z.zutat)} {bilder} {merke} on:zu={() => (rechercheOffen = false)} />{/if}
+{#if rechercheOffen}<Recherche gericht={haupt} zutaten={(rezept.zutaten ?? []).map((z) => z.zutat)} {bilder} merke={angemeldet ? merke : null} on:zu={() => (rechercheOffen = false)} />{/if}
 {#if fassungenOffen}<Fassungen {rezept} on:zu={() => (fassungenOffen = false)} />{/if}
 {#if naehrOffen && naehr}<Naehrwerte n={naehr} angegeben={rezept.kalorien} ohnePortionen={!rezept.portionen} on:zu={() => (naehrOffen = false)} />{/if}
 

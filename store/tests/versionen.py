@@ -33,9 +33,10 @@ soll("Veralteter Stand",a("PATCH",f"recipes/records/{i}",{"titel":"Drüber"},K,X
 soll("Titel unberührt",a("GET",f"recipes/records/{i}")[1]["titel"],"Probe 2")
 for t in (["vegan"],["vegan","herd"]): a("PATCH",f"recipes/records/{i}",{"tags":t},G)
 soll("Tags zusammengefasst",(len(V(i)),V(i)[0]["daten"]["tags"]),(2,["vegan","herd"]))
+a("PATCH",f"recipes/records/{i}",{"kapitel":"teige"},K); soll("Kapitel steht in der Fassung",(len(V(i)),V(i)[0]["daten"]["kapitel"]),(3,"teige"))
 soll("Endgültig löschen ohne Papierkorb",a("DELETE",f"recipes/records/{i}",t=K)[0],404)
 soll("In den Papierkorb",a("PATCH",f"recipes/records/{i}",{"geloescht":"2026-12-24 08:00:00.000Z"},K)[0],200)
-soll("keine Fassung dafür",len(V(i)),2)
+soll("keine Fassung dafür",len(V(i)),3)
 soll("Fremde sehen es nicht",a("GET",f"recipes/records/{i}")[0],404)
 soll("Fremde sehen keine Fassungen",a("GET",f"versionen/records?filter=(rezept='{i}')")[1]["totalItems"],0)
 soll("Fassung fälschen",a("POST","versionen/records",{"rezept":i,"daten":{}},K)[0],403)
@@ -45,6 +46,11 @@ soll("Recherche von außen schreiben",a("POST","recherchen/records",R,K,**AUSSEN
 c,x=a("POST","recherchen/records",R,K); soll("Recherche über den Dienst",c,200)
 soll("Recherche von außen ändern",a("PATCH",f"recherchen/records/{x['id']}",{"stand":"fehler"},K,**AUSSEN)[0],403)
 soll("Recherche lesen",(a("GET","recherchen/records",t=G,**AUSSEN)[1]["totalItems"],a("GET","recherchen/records")[1]["totalItems"]),(1,0))
+Z={"art":"technik","thema":"falten","stand":"fertig","ergebnis":{"aussagen":[{"text":"Von unten heben.","zitat":"Fold gently.","quelle":1}],"von":"katalog"}}
+a("POST","recherchen/records",Z,K); a("POST","recherchen/records",{**Z,"thema":"halb","stand":"laeuft"},K)
+W=lambda t=None:[(y["thema"],y["ergebnis"]["aussagen"][0].get("zitat")) for y in a("GET","recherchen/records?filter=(art='technik')&sort=thema",t=t,**AUSSEN)[1]["items"]]
+soll("Technik ohne Konto, ohne Zitat und nur fertige",W(),[("falten",None)]); soll("Technik mit Konto samt Zitat",W(G),[("falten","Fold gently."),("halb","Fold gently.")])
+soll("Technik ohne Konto schreiben",a("POST","recherchen/records",{**Z,"thema":"neu"})[0],400)
 soll("Recherche doppelt",a("POST","recherchen/records",R,K)[0],400); soll("Recherche löschen",a("DELETE",f"recherchen/records/{x['id']}",t=K)[0],403)
 E=lambda x,t:a("POST","einladungen/records",{"von":x["record"]["id"],"ablauf":"2027-01-01 00:00:00.000Z"},t)
 soll("Einladen ohne Recht",E(g,G)[0],400)
@@ -124,4 +130,7 @@ soll("KI trennen, fremd und selbst",[a("DELETE",f"ki_zugaenge/records/{L(G)[0]['
 c=zu()[1]["code"]; db("update ki_zugaenge set code_bis=1"); soll("KI-Code abgelaufen",tok(code=c)[0],400)
 p4=tok(code=zu()[1]["code"])[1]; a("PATCH",f"users/records/{g['record']['id']}",{"password":"neuesneues","passwordConfirm":"neuesneues"},SU)
 soll("KI nach neuem Passwort",(wer(p4["zugang"])[0],tok(erneuern=p4["erneuern"])[0]),(401,400))
+aussen={"X_Forwarded_For":"203.0.113.7"}; kennung=a("GET","_superusers",t=SU)[1]["id"]
+soll("Von außen keine Verwaltung",[a("GET",w,t=t,**aussen)[0] for w,t in (("_superusers/auth-methods",None),(kennung+"/auth-methods",None),("recipes/records",SU))],[404,404,404])
+soll("Von außen bleibt der Alltag",[a("GET",w,t=t,**aussen)[0] for w,t in (("users/auth-methods",None),("recipes/records",K))],[200,200])
 sys.exit(not ok)

@@ -74,6 +74,7 @@
     </form>
     <nav aria-label="Werkzeuge">
       <Knopf icon="plus" name="Neues Rezept" href="/rezept/neu" />
+      <Knopf icon="buch" name="Kochschule" href="/kochschule" />
       <Knopf icon="menue" name="Menüs" href="/menue" />
       <Knopf icon="woche" name="Wochenplan" href="/woche" />
       <Knopf icon="korb" name="Einkaufszettel" href="/einkauf">{#if offen}<b class="marke">{offen}</b>{/if}</Knopf>
@@ -122,9 +123,12 @@
     <p class="leer">{e.alle ? 'Dazu passt noch kein Rezept. Nimm einen Tag heraus oder suche etwas anderes.' : 'Das Kochbuch ist noch leer. Leg mit dem Plus das erste Rezept an.'}</p>
   {:else}
     <ul class="regal" class:laedt>
+      {#if e.schule && !q.trim() && !gewaehlt.length}
+        <li><a class="karte schule" href="/kochschule" style={farbe('', 'fonds')}>{@html stillleben(['ei', 'knochen', 'lauch', 'teig', 'zitrone', 'pfeffer'])}<strong>Kochschule</strong><span class="ks-kurz">Techniken und Grundrezepte</span></a></li>
+      {/if}
       {#each karten as k (k.id)}
         <li>
-          <a class="karte" href="/rezept/{k.id}" style={farbe(k.id)}>
+          <a class="karte" href="/rezept/{k.id}" style={farbe(k.id, k.kapitel)}>
             {@html stillleben(k.bilder)}
             <strong>{k.haupt}</strong>
             <ul class="angaben">

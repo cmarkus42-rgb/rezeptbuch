@@ -12,7 +12,7 @@ Das Buch läuft ohne KI. Mit ihr wird das Eintragen bequemer. Welche, entscheide
 | Tags | was die Seite mitbringt, sonst von Hand | werden vorgeschlagen |
 | Ablaufplan für Menüs | nur für das Beispielmenü | ja |
 | Bilder zu ungewohnten Zutatennamen | feste Regeln | werden zugeordnet |
-| Von Hand eintragen, Sicherungen anderer Rezept-Apps, Kochen, Einkaufen, Wochenplan, Nährwerte, Warenkunde | ja | ja |
+| Von Hand eintragen, Sicherungen anderer Rezept-Apps, Kochen, Einkaufen, Wochenplan, Nährwerte, Warenkunde, Kochschule | ja | ja |
 
 ## Ein Dienst mit OpenAI-Schnittstelle
 

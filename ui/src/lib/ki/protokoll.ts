@@ -6,7 +6,7 @@ export interface Werkzeug<K> { name: string; title: string; description: string;
 export class Hinweis extends Error {}
 
 export const NEU = '2026-07-28', ALT = ['2025-11-25', '2025-06-18', '2025-03-26'];
-const META = 'io.modelcontextprotocol/', SERVER = { name: 'rezeptbuch', title: 'Rezeptbuch', version: '1.0.0' };
+const META = 'io.modelcontextprotocol/', SERVER = { name: 'rezeptbuch', title: 'Rezeptbuch', version: '1.1.0' };
 const STUNDE = 3600_000;
 export interface Antwort { status: number; daten?: unknown }
 

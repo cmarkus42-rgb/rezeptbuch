@@ -1,0 +1,11 @@
+---
+import Bilderbuch from '../layouts/Bilderbuch.astro';
+import Kochschule from '../components/bilderbuch/Kochschule.svelte';
+import { grundrezepte } from '../lib/bilderbuch/sammlung';
+
+const karten = await grundrezepte();
+---
+
+<Bilderbuch title="Kochschule">
+  <Kochschule client:load karten={karten ?? []} fehler={!karten} />
+</Bilderbuch>

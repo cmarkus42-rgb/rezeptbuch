@@ -7,9 +7,11 @@
   import { sprich, sprichZutaten } from '../../lib/bilderbuch/sprich';
   import { liesVor, still } from '../../lib/bilderbuch/stimme';
   import { kochstand, portionen } from '../../lib/bilderbuch/zustand';
+  import { offeneTechnik } from '../../lib/bilderbuch/techniken';
   import Knopf from './Knopf.svelte';
   import Notizen from './Notizen.svelte';
   import SchrittText from './SchrittText.svelte';
+  import TechnikText from './TechnikText.svelte';
   import SchrittZutaten from './SchrittZutaten.svelte';
 
   /** Ein Schritt aus dem Ablaufplan: sagt dazu, für welches Gericht er ist und was herauskommt. */
@@ -66,6 +68,7 @@
     return () => { weg = true; void sperre?.release(); still(); document.removeEventListener('visibilitychange', wach); document.removeEventListener('pointerdown', wach); };
   });
   const taste = (e: KeyboardEvent) => {
+    if ($offeneTechnik) return;
     if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
     if (e.target instanceof HTMLButtonElement && e.key === ' ') return;
     if (e.key === 'Escape') { fertig = false; notizen = false; }
@@ -99,7 +102,7 @@
       {/if}
       <div class="a-text" class:viel={laenge > 230} class:sehrviel={laenge > 420} aria-live="polite">
         {#if ps}<div class="kontext">{@html svg(ps.bild)}<time>{ps.zeit}</time><span><strong>{ps.titel}</strong>für {ps.gericht}</span></div>{/if}
-        {#if s.kopf}<h2>{s.kopf}</h2>{/if}
+        {#if s.kopf}<h2><TechnikText text={s.kopf} /></h2>{/if}
         <p><SchrittText schritt={s} nr={i} rezeptId={schluessel} titel={ps?.gericht ?? haupt} /></p>
         {#if ps?.ergibt}<div class="ergibt"><span class="inb">{@html svg(ps.ergibtBild)}</span><span>Ergibt: <b>{ps.ergibt}</b>{#if ps.danach}<br />{ps.danach}{/if}</span></div>{/if}
       </div>

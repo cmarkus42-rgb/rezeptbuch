@@ -1,4 +1,4 @@
-const FELDER = ["titel", "zutaten", "schritte", "tags", "kalorien", "portionen", "quell_url", "quell_typ", "sprache_quelle"];
+const FELDER = ["titel", "zutaten", "schritte", "tags", "kalorien", "portionen", "quell_url", "quell_typ", "sprache_quelle", "kapitel"];
 const ZUSAMMEN = 10 * 60 * 1000; // Tags klickt man einzeln an: Was in zehn Minuten zusammenkommt, ist eine Fassung
 
 function letzte(app, rezept) {
@@ -19,7 +19,7 @@ function schreibe(app, id, wer) {
   const neu = inhalt(r), vor = letzte(app, r.id);
   if (vor) {
     const alt = JSON.parse(vor.getString("daten"));
-    const anders = Object.keys(neu).filter((k) => JSON.stringify(neu[k]) !== JSON.stringify(alt[k]));
+    const anders = Object.keys(neu).filter((k) => JSON.stringify(neu[k]) !== JSON.stringify(k === "kapitel" ? alt[k] || "" : alt[k]));
     if (!anders.length) return; // etwa nur in den Papierkorb gelegt
     const frisch = Date.now() - new Date(vor.getString("updated").replace(" ", "T")).getTime() < ZUSAMMEN;
     if (anders.length === 1 && anders[0] === "tags" && frisch && vor.getString("von") === wer) {

@@ -2,7 +2,7 @@
 import { pb } from '../pocketbase';
 import type { Recipe } from '../pocketbase';
 
-type Inhalt = Pick<Recipe, 'titel' | 'zutaten' | 'schritte' | 'tags' | 'kalorien' | 'portionen' | 'bild'>;
+type Inhalt = Pick<Recipe, 'titel' | 'zutaten' | 'schritte' | 'tags' | 'kalorien' | 'portionen' | 'bild' | 'kapitel'>;
 export interface Fassung { id: string; daten: Inhalt; bild: string; von: string; created: string; updated: string; expand?: { von?: { name: string; benutzername: string } } }
 
 /** Schickt mit, welchen Stand man geöffnet hatte. Hat inzwischen jemand gespeichert, antwortet die Datenbank mit 409. */
@@ -17,7 +17,7 @@ export async function letzteFassung(rezept: string): Promise<Fassung | null> {
 export const werWar = (f: Fassung) => f.expand?.von?.name || f.expand?.von?.benutzername || (f.von ? 'jemand ohne Namen' : '');
 export const wann = (d: string) => new Date(d.replace(' ', 'T')).toLocaleString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-const FELDER: [keyof Inhalt, string][] = [['titel', 'Titel'], ['zutaten', 'Zutaten'], ['schritte', 'Zubereitung'], ['portionen', 'Portionen'], ['kalorien', 'Kalorien'], ['tags', 'Tags'], ['bild', 'Bild']];
+const FELDER: [keyof Inhalt, string][] = [['titel', 'Titel'], ['zutaten', 'Zutaten'], ['schritte', 'Zubereitung'], ['portionen', 'Portionen'], ['kalorien', 'Kalorien'], ['tags', 'Tags'], ['bild', 'Bild'], ['kapitel', 'Kapitel']];
 /** Was sich von einer Fassung zur nächsten geändert hat, etwa „Zutaten, Tags“. */
 export const geaendert = (neu: Inhalt, alt: Inhalt | undefined): string =>
   alt ? FELDER.filter(([k]) => JSON.stringify(neu[k] || null) !== JSON.stringify(alt[k] || null)).map(([, n]) => n).join(', ') : '';
@@ -28,6 +28,7 @@ export async function holeZurueck(f: Fassung, rezept: Recipe) {
   form.append('titel', f.daten.titel);
   for (const k of ['zutaten', 'schritte', 'tags'] as const) form.append(k, JSON.stringify(f.daten[k] ?? []));
   for (const k of ['portionen', 'kalorien'] as const) form.append(k, String(f.daten[k] || ''));
+  if (f.daten.kapitel !== undefined) form.append('kapitel', f.daten.kapitel || ''); // ältere Fassungen kennen es nicht
   if (f.daten.bild !== rezept.bild) {
     if (f.bild) {
       const r = await fetch(`${pb.baseUrl}/api/files/versionen/${f.id}/${f.bild}`);

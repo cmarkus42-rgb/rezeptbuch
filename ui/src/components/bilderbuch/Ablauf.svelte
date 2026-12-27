@@ -110,7 +110,7 @@
   $: folge = kochTag?.l.map((b, i) => {
     const k = nach(pl.l, b), r = gaenge[b.gang].rezept!;
     return {
-      ...textVon(b, i), kopf: '', rezept: r, farbe: farbe(r.id), zeit: uhrzeit(b.start), titel: b.titel, bild: koepfe[b.gang].bild, gericht: titelTeil(gaenge[b.gang]),
+      ...textVon(b, i), kopf: '', rezept: r, farbe: farbe(r.id, r.kapitel), zeit: uhrzeit(b.start), titel: b.titel, bild: koepfe[b.gang].bild, gericht: titelTeil(gaenge[b.gang]),
       zutaten: eingang(b, pl.l).map((e, nr) => ({ nr, name: e.name, bild: e.bild, menge: e.menge || null, einheit: null, vor: !!e.von, kuehl: e.kuehl })),
       ergibt: b.schluss ? '' : b.ergebnis, ergibtBild: b.bild, danach: b.kalt ? `Kalt stellen bis ${wochentag(k?.tag ?? 0)}.` : '',
     };

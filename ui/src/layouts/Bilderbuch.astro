@@ -3,6 +3,7 @@ import '../styles/grundlage.css';
 import '../styles/schriften.css';
 import '../styles/bilderbuch.css';
 import Hilfe from '../components/bilderbuch/Hilfe.svelte';
+import Technik from '../components/bilderbuch/Technik.svelte';
 import Uhren from '../components/bilderbuch/Uhren.svelte';
 
 interface Props {
@@ -32,6 +33,7 @@ const { title, farbe, kochen = false } = Astro.props;
   <body style={farbe}>
     <slot />
     <div id="uhren"><Uhren client:load mitte={kochen} /></div>
+    <Technik client:load />
     <Hilfe client:load />
   </body>
 </html>

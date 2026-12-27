@@ -112,6 +112,7 @@ export function schritte(rezept: Pick<Recipe, 'zutaten' | 'schritte'>, bilder: B
       const punkte = namen.map((k) => Math.max(0, ...k.map((n) => naehe(glatt(m[0]), n)))), beste = Math.max(...punkte, 0);
       if (!beste) continue;
       const davor = (text.slice(Math.max(0, m.index - 60), m.index).split(/[.;]\s|,\s|\sund\s|[()]/).pop() ?? '');
+      if (/(?:^|\s)(?:keine?n?|ohne)\s+$/i.test(davor)) continue; // „kein Salz“ braucht kein Salz
       const zahl = davor.match(VOR_WORT), menge = zahl?.[1] ?? null, einheit = zahl?.[2] ?? null;
       const alle = punkte.flatMap((p, i) => (p === beste ? [i] : []));
       // Dieselbe Zutat mehrmals in der Liste: die mit passender Menge, sonst die erste noch nicht verbrauchte
@@ -176,14 +177,19 @@ const PLATZ = [[200, 240, 2.35, -6], [322, 268, 1.55, 10], [76, 270, 1.5, -13], 
 const FARBEN = [['#5c2a55', '#fff3da'], ['#1d5a4a', '#ffffff'], ['#f4aca3', '#3a1230'], ['#8fc6d8', '#142f39'], ['#f3b52e', '#3b1d14'], ['#2b4a86', '#ffffff'], ['#b9d8a4', '#1f3314'], ['#e88a4f', '#33130a']];
 
 /** Die Zutaten fürs Titelbild: was im Titel steht zuerst, Grundzutaten gar nicht. */
-export function darsteller(r: Pick<Recipe, 'titel' | 'zutaten'>, bilder: Bilder, anzahl = 6): string[] {
+export function darsteller(r: Pick<Recipe, 'titel' | 'zutaten' | 'kapitel'>, bilder: Bilder, anzahl = 6): string[] {
   const titel = glatt(r.titel), l = (r.zutaten ?? []).map((z) => ({ bild: bildVon(z.zutat, bilder), vorn: koepfe(z.zutat).some((k) => k.length > 3 && titel.includes(k.slice(0, 5))) }));
   const alle = [...new Set([...l.filter((x) => x.vorn), ...l].map((x) => x.bild))], ohneGrund = alle.filter((b) => !GRUND.has(b));
+  // Ein Nudelteig besteht nur aus Grundzutaten: In der Kochschule dürfen sie mit aufs Bild
+  if (r.kapitel && ohneGrund.length < 3) return [...ohneGrund, ...alle.filter((b) => !ohneGrund.includes(b) && ![OHNE_BILD, 'wasser', 'salz'].includes(b))].slice(0, anzahl);
   return (ohneGrund.length ? ohneGrund : alle.filter((b) => b !== OHNE_BILD)).slice(0, anzahl);
 }
 export const stillleben = (namen: string[]): string =>
   `<svg class="z still" viewBox="0 0 400 390" aria-hidden="true">${namen.slice(0, 6).map((n, i) => { const [x, y, s, w] = PLATZ[i]; return `<g transform="translate(${x} ${y}) rotate(${w}) scale(${s}) translate(-50 -50)">${formen(n, 'farbe')}</g>`; }).reverse().join('')}</svg>`;
-export function farbe(id: string): string {
+/** Grundrezepte der Kochschule sehen aus wie eine Seite im Rechenheft: helles Papier, Karos, blaue Tinte. */
+const HEFT = '--g:#fbf7ea;--gt:#23407a;--karo:linear-gradient(#23407a14 1.5px,transparent 1.5px),linear-gradient(90deg,#23407a14 1.5px,transparent 1.5px)';
+export function farbe(id: string, kapitel?: string | null): string {
+  if (kapitel) return HEFT;
   let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const [g, t] = FARBEN[h % FARBEN.length]; return `--g:${g};--gt:${t}`;
 }

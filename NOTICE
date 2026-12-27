@@ -13,9 +13,10 @@ Data shipped with the source
     (https://creativecommons.org/licenses/by/4.0/). If you pass the app on or run it,
     keep the credit that it shows next to the nutrition values.
   - USDA FoodData Central, SR Legacy (April 2018), public domain.
-- store/warenkunde.json, notes on 68 ingredients: written for this project from the
-  sources linked at each statement. The sources belong to their authors; no text of
-  theirs is included.
+- store/warenkunde.json, notes on 68 ingredients, and store/kochschule.json, notes on
+  109 techniques and 100 basic recipes: written for this project from the sources linked
+  at each statement. The sources belong to their authors. Quotations are not included,
+  and sentences that came too close to a source were reworded.
 
 Fonts, in ui/src/assets/schriften
 

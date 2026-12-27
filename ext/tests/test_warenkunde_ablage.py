@@ -66,3 +66,18 @@ def test_katalog_nur_aus_der_kueche_und_nur_belegt(dienst, kopf, anders, status)
             assert (await c.put("/api/recherche/katalog", json=EINTRAG | anders, headers=kopf)).status_code == status
     asyncio.run(lauf())
     assert not dienst[1]
+
+
+TECHNIK = EINTRAG | {"art": "technik", "thema": "Blanchieren", "aussagen": [EINTRAG["aussagen"][0] | {"art": "warum"}],
+                     "technik": {"name": "Blanchieren", "gruppe": "garen", "bild": "brokkoli", "kurz": "Kurz garen und kalt stoppen.", "formen": ["blanchier*"]}}
+
+
+@pytest.mark.parametrize("eintrag,status", [(TECHNIK, 200), (TECHNIK | {"technik": None}, 422), (TECHNIK | {"aussagen": EINTRAG["aussagen"]}, 422), (EINTRAG | {"technik": TECHNIK["technik"]}, 422)])
+def test_technik_liegt_neben_der_warenkunde(dienst, eintrag, status):
+    async def lauf():
+        async with dienst[0]() as c:
+            assert (await c.put("/api/recherche/katalog", json=eintrag, headers=KUECHE)).status_code == status
+    asyncio.run(lauf())
+    if status == 200:
+        zeile = dienst[1]["r0"]
+        assert (zeile["art"], zeile["thema"], zeile["ergebnis"]["formen"], zeile["ergebnis"]["von"]) == ("technik", "blanchieren", ["blanchier*"], "katalog")

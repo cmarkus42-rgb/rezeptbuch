@@ -3,18 +3,19 @@
 // Halte, deren Ziel gerade nicht zu sehen ist (nicht angemeldet, kein Foto), fallen weg.
 
 export interface Halt { ziel?: string | string[]; titel: string; text: string }
-export type Seite = 'sammlung' | 'rezept' | 'kochen' | 'aendern' | 'neu' | 'menues' | 'menue' | 'ablauf' | 'woche' | 'einkauf' | 'papierkorb' | 'ich' | 'melden' | 'einladung' | 'verbinden';
+export type Seite = 'sammlung' | 'rezept' | 'kochen' | 'aendern' | 'neu' | 'menues' | 'menue' | 'ablauf' | 'woche' | 'einkauf' | 'papierkorb' | 'ich' | 'melden' | 'einladung' | 'verbinden' | 'kochschule';
 
 const knopf = (name: string) => `.kn[data-n="${name}"]`;
 const ANMELDEN: Halt = { ziel: '.leer .text-kn.haupt', titel: 'Erst anmelden', text: 'Was hier steht, gehört zu deinem Konto. Ein Konto bekommst du über einen Einladungslink von jemandem, der schon dabei ist.' };
 const UHREN: Halt = { ziel: '.uhren', titel: 'Laufende Uhren', text: 'Sie laufen auf jeder Seite weiter. Tippe eine an, um sie anzuhalten, zu verlängern oder wegzunehmen.' };
 
 const FORMULAR: Halt[] = [
-  { ziel: '.f-titel', titel: 'Der Name', text: 'Nach einem Doppelpunkt oder Komma darf es länger werden. Auf den Karten steht nur der erste Teil.' },
+  { ziel: '.f-titel', titel: 'Der Name', text: 'Das Gericht zuerst. Was danach mit „mit“, „aus“ oder in Klammern folgt, steht auf den Karten kleiner darunter.' },
   { ziel: '.f-kopf', titel: 'Personen und Kalorien', text: 'Aus der Personenzahl rechnet das Rezept später alle Mengen um. Die Kalorien gelten je Portion und dürfen leer bleiben, dann schätzt das Buch sie aus den Zutaten.' },
   { ziel: '.f-zutaten', titel: 'Zutaten', text: 'Menge, Einheit, Zutat. Das Bild davor sucht sich das Buch selbst. Gibt es keins, kannst du dir eins wünschen.' },
   { ziel: '.f-schritte', titel: 'Zubereitung', text: 'Ein Gedanke je Schritt kocht sich am leichtesten. Mit dem Mikrofon sprichst du einen Schritt ein, mit den Pfeilen sortierst du um.' },
   { ziel: '.f-tag', titel: 'Tags', text: 'Unter diesen Wörtern findet man das Rezept in der Sammlung wieder.' },
+  { ziel: '.f-wohin', titel: 'Sammlung oder Kochschule', text: 'Ein Teig, ein Fond, eine Paste, auf die andere Gerichte bauen? Dann ist es ein Grundrezept und bekommt seinen Platz in der Kochschule.' },
   { ziel: '.f-foto', titel: 'Foto', text: 'Wenn du eins hast. Sonst malt das Buch ein Stillleben aus den Zutaten.' },
   { ziel: '.f .e-unten', titel: 'Sichern', text: 'Erst hier wird gespeichert, für alle sichtbar. Frühere Fassungen bleiben erhalten.' },
 ];
@@ -24,6 +25,7 @@ export const HILFE: Record<Seite, Halt[]> = {
     { titel: 'Alle Rezepte', text: 'Hier liegt das ganze Buch offen. Alles mit einem Ring kann ich dir erklären: Tippe einen an oder blättere mit den Pfeilen.' },
     { ziel: '.suchfeld', titel: 'Suchen', text: 'Ein Gericht, eine Zutat oder ein Tag. „Kürbis“ findet auch Rezepte, in denen er nur mitkocht.' },
     { ziel: knopf('Neues Rezept'), titel: 'Neues Rezept', text: 'Aus einem Link, einem Foto, einer Datei, oder du erzählst es einfach.' },
+    { ziel: knopf('Kochschule'), titel: 'Kochschule', text: 'Techniken zum Nachschlagen und die Grundrezepte, nach Kapiteln geordnet.' },
     { ziel: knopf('Menüs'), titel: 'Menüs', text: 'Mehrere Gänge, die zusammengehören, mit einem Ablauf für die ganze Küche.' },
     { ziel: knopf('Wochenplan'), titel: 'Wochenplan', text: 'Was es wann gibt. Deinen Plan siehst nur du.' },
     { ziel: knopf('Einkaufszettel'), titel: 'Einkaufszettel', text: 'Die Zahl sagt, wie viel noch fehlt. Auch der Zettel gehört nur dir.' },
@@ -31,12 +33,13 @@ export const HILFE: Record<Seite, Halt[]> = {
     { ziel: knopf('Ich'), titel: 'Ich', text: 'Dein Konto, dunkle Ansicht, Freunde einladen, deine KI verbinden und wer hier was sehen kann.' },
     { ziel: '.faecher', titel: 'Fächer', text: 'Jedes Fach klappt seine Tags auf. Nimmst du mehrere, bleiben nur Rezepte, auf die alle passen.' },
     { ziel: '.s-stand', titel: 'Wie viele es sind', text: 'Suchst du nach Tags, stehen sie daneben. Tippe einen an, um ihn wieder zu lösen.' },
-    { ziel: '.regal .karte', titel: 'Ein Rezept', text: 'Auf dem Bild liegt, was hineinkommt. Darunter steht, wie lange es dauert, und das Blatt heißt: ohne Fleisch.' },
+    { ziel: '.karte.schule', titel: 'Kochschule', text: 'Die Seite aus dem Rechenheft führt zu den Techniken und Grundrezepten. In der Sammlung findest du sie über die Suche.' },
+    { ziel: '.regal .karte:not(.schule)', titel: 'Ein Rezept', text: 'Auf dem Bild liegt, was hineinkommt. Darunter steht, wie lange es dauert, und das Blatt heißt: ohne Fleisch.' },
     UHREN,
   ],
   rezept: [
     { titel: 'Ein Rezept', text: 'Erst das Bild und die Eckdaten, dann Zutaten, Notizen und die Schritte.' },
-    { ziel: knopf('Alle Rezepte'), titel: 'Zurück', text: 'Zur Sammlung.' },
+    { ziel: [knopf('Alle Rezepte'), knopf('Kochschule')], titel: 'Zurück', text: 'Zur Sammlung, bei einem Grundrezept zur Kochschule.' },
     { ziel: '.a-titel .angaben', titel: 'Auf einen Blick', text: 'Dauer, Kalorien je Portion, ohne Fleisch. Sind die Kalorien unterstrichen, tippe darauf: Dann siehst du, aus welcher Zutat sie kommen. Ein ≈ heißt geschätzt.' },
     { ziel: '.a-tags', titel: 'Tags', text: 'Tippe einen an und du siehst alles, was genauso sortiert ist.' },
     { ziel: '.a-los', titel: 'Kochen', text: 'Ein Schritt je Bildschirm, groß genug für den Blick vom Herd.' },
@@ -49,6 +52,8 @@ export const HILFE: Record<Seite, Halt[]> = {
     { ziel: '.a-zutaten', titel: 'Zutaten', text: 'Tippe an, was schon bereitsteht, dann ist es abgehakt.' },
     { ziel: '.a-foto', titel: 'Das Foto', text: 'So sah es bei jemandem aus, der es schon gekocht hat, oder in der Quelle.' },
     { ziel: '.notizen', titel: 'Notizen', text: 'Schreiben oder sprechen. Das Schloss heißt: nur für dich. Die Köpfe heißen: für alle.' },
+    { ziel: '.l-teil', titel: 'Aus der Kochschule', text: 'Was bei diesem Grundrezept entscheidet. Die kleine Zahl führt zur Quelle.' },
+    { ziel: '.a-schritte .technik-wort', titel: 'Techniken', text: 'Gepunktet unterstrichen heißt: Tippe darauf, und du liest, wie der Handgriff geht und warum.' },
     { ziel: '.a-schritte .zeit', titel: 'Zeiten sind Uhren', text: 'Tippe auf eine Zeit im Text und sie läuft los. Mehrere gleichzeitig gehen auch.' },
     { ziel: '.tag-aendern', titel: 'Tags ändern', text: 'Falsch einsortiert? Hier umhängen oder dir Tags vorschlagen lassen.' },
     { ziel: '.a-fuss-u', titel: 'Das Kleingedruckte', text: 'Woher das Rezept stammt, wer es geändert hat, was früher darin stand, und der Papierkorb.' },
@@ -62,6 +67,7 @@ export const HILFE: Record<Seite, Halt[]> = {
     { ziel: knopf('Vorlesen'), titel: 'Vorlesen', text: 'Wenn du beide Hände im Teig hast: Ich lese dir den Schritt mit allen Mengen vor.' },
     { ziel: '.a-braucht:not(.ohne)', titel: 'Das brauchst du jetzt', text: 'Nur die Zutaten für diesen Schritt, schon umgerechnet auf deine Personenzahl.' },
     { ziel: '.a-text .zeit', titel: 'Uhr stellen', text: 'Antippen, und sie läuft, auch wenn du weiterblätterst.' },
+    { ziel: '.a-text .technik-wort', titel: 'Wie ging das?', text: 'Tippe auf ein gepunktetes Wort, und die Technik wird erklärt. Dein Schritt bleibt stehen.' },
     { ziel: '.a-text .kontext', titel: 'Welches Gericht?', text: 'Im Menü wechseln sich die Gerichte ab. Farbe und Name sagen dir, an welchem du gerade arbeitest.' },
     { ziel: '.a-text .ergibt', titel: 'Was herauskommt', text: 'Das Ergebnis dieses Schritts und wofür du es später brauchst.' },
     { ziel: '.a-vor', titel: 'Einen Schritt zurück', text: 'Auf der Tastatur geht auch die Pfeiltaste.' },
@@ -82,6 +88,14 @@ export const HILFE: Record<Seite, Halt[]> = {
     { ziel: '.e-liste', titel: 'Viele auf einmal', text: 'Nimm den Haken weg, wo du ein Rezept nicht haben willst.' },
     { ziel: '.e-fotos', titel: 'Deine Fotos', text: 'Zum Vergleichen: Tippe eins an, um es groß zu sehen.' },
     ...FORMULAR,
+  ],
+  kochschule: [
+    { titel: 'Kochschule', text: 'Hier stehen die Handgriffe und Grundrezepte, auf denen fast alles andere im Buch aufbaut.' },
+    { ziel: '.ks-wechsel', titel: 'Zwei Teile', text: 'Links die Techniken, rechts die Grundrezepte. Der Wechsel bleibt beim Blättern oben stehen.' },
+    { ziel: '.ks-wege', titel: 'Kapitel', text: 'Springt zu einer Gruppe von Grundrezepten.' },
+    { ziel: '.ks-technik', titel: 'Eine Technik', text: 'Tippe sie an: was dabei passiert, wie es geht, woran du es merkst und was gern schiefgeht.' },
+    { ziel: '.regal .karte', titel: 'Ein Grundrezept', text: 'Kocht sich wie jedes andere Rezept. Dazu steht, worauf es ankommt und was du tust, wenn etwas schiefgeht.' },
+    UHREN,
   ],
   menues: [
     { titel: 'Menüs', text: 'Gerichte, die zusammen auf den Tisch kommen. Der Clou ist der Ablauf: Er sagt dir, was du wann tust.' },
@@ -185,7 +199,7 @@ export interface RundHalt extends Halt {
 export const RUNDGANG: RundHalt[] = [
   { seite: 'sammlung', href: '/', titel: 'Hallo, ich bin die Möhre', text: 'Ich habe eine Spitze, also zeige ich. Komm mit: von der Idee bis zum Einkaufszettel. Aussteigen kannst du jederzeit.' },
   { seite: 'sammlung', ziel: '.faecher', titel: 'Wonach ist dir?', text: 'Schnell, vegan, koreanisch: In den Fächern liegen die Tags. Oder du suchst oben nach dem, was noch im Kühlschrank ist.' },
-  { seite: 'sammlung', ziel: '.regal', tu: '.regal .karte', titel: 'Such dir eins aus', text: 'Tippe auf ein Gericht, das dir gefällt. Kannst du dich nicht entscheiden, nehme ich das erste.' },
+  { seite: 'sammlung', ziel: '.regal', tu: '.regal .karte:not(.schule)', titel: 'Such dir eins aus', text: 'Tippe auf ein Gericht, das dir gefällt. Kannst du dich nicht entscheiden, nehme ich das erste.' },
   { seite: 'rezept', ziel: '.personen', frei: true, titel: 'Wie viele seid ihr?', text: 'Probier Plus und Minus aus. Alle Mengen rechnen mit, auch die mitten im Text.' },
   { seite: 'rezept', ziel: ['.a-leiste .kn[data-n*="Einkaufszettel"]', knopf('Einplanen')], titel: 'Merken und einkaufen', text: 'Der Korb schreibt die Zutaten auf deinen Zettel, der Kalender legt das Gericht in deine Woche. Beides siehst nur du.' },
   { seite: 'rezept', ziel: '.a-los', tu: '.a-los', titel: 'Jetzt wird gekocht', text: 'Tippe auf den Topf.' },
@@ -200,7 +214,7 @@ export const RUNDGANG: RundHalt[] = [
 export function seiteVon(pfad: string, kocht = false): Seite | null {
   if (kocht) return 'kochen';
   const p = pfad.replace(/\/+$/, '') || '/';
-  const fest: Record<string, Seite> = { '/': 'sammlung', '/rezept/neu': 'neu', '/menue': 'menues', '/woche': 'woche', '/einkauf': 'einkauf', '/papierkorb': 'papierkorb', '/ich': 'ich', '/melden': 'melden', '/einladung': 'einladung', '/oauth/verbinden': 'verbinden' };
+  const fest: Record<string, Seite> = { '/': 'sammlung', '/rezept/neu': 'neu', '/menue': 'menues', '/woche': 'woche', '/kochschule': 'kochschule', '/einkauf': 'einkauf', '/papierkorb': 'papierkorb', '/ich': 'ich', '/melden': 'melden', '/einladung': 'einladung', '/oauth/verbinden': 'verbinden' };
   if (fest[p]) return fest[p];
   const m = p.match(/^\/(rezept|menue)\/[^/]+(?:\/(\w+))?$/);
   if (!m) return null;

@@ -1,4 +1,4 @@
-# Datenbank (PocketBase) mit Migrationen, Regeln, Beispielen und Warenkunde
+# Datenbank (PocketBase) mit Migrationen, Regeln, Beispielen, Warenkunde und Kochschule
 FROM alpine:3.23 AS hole
 ARG TARGETARCH
 ARG VERSION=0.40.6
@@ -14,7 +14,7 @@ COPY --from=hole /pocketbase /usr/local/bin/pocketbase
 COPY docker/buch-db.sh /usr/local/bin/buch-db
 COPY store/pb_migrations /buch/pb_migrations
 COPY store/pb_hooks /buch/pb_hooks
-COPY store/beispiele.json store/warenkunde.json /buch/
+COPY store/beispiele.json store/warenkunde.json store/kochschule.json /buch/
 USER buch
 VOLUME /daten
 EXPOSE 8090

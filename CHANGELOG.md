@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.1.0 (27. Dezember 2026)
+
+- Kochschule: 109 Techniken und 100 Grundrezepte aus vielen Küchen, jede Aussage mit Quelle. Laden mit `./buch kochschule laden`, auch nach dem Aktualisieren von 1.0.0
+- In Rezepten und beim Kochen lassen sich Techniken wie „ablöschen“ antippen und erklären sich
+- Beim Anlegen eines Rezepts lässt sich wählen, ob es zu den Grundrezepten gehört
+- Warenkunde: vier Sätze neu formuliert, die ihrer Quelle zu nahe waren. Wer schon 1.0.0 hat, liest sie mit `./buch warenkunde` neu ein
+- Die Verwaltung der Datenbank ist von außen jetzt auch gesperrt, wenn jemand die Datenbank ohne das Paket betreibt; die Bremse gegen Passwortraten lässt sich dort mit `BREMSE=1` einschalten
+
 ## 1.0.0 (27. Dezember 2026)
 
 Erste öffentliche Fassung.

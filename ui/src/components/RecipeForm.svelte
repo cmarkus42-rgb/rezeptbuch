@@ -5,6 +5,7 @@
   import { extractImageFromEvent, compressImage } from '../lib/imageUtils';
   import type { Entwurf } from '../lib/bilderbuch/eingang';
   import { ICON } from '../lib/bilderbuch/symbole.js';
+  import { KAPITEL } from '../lib/bilderbuch/schule';
   import { tagName } from '../lib/bilderbuch/tags';
   import { letzteFassung, mitStand, ueberholt, werWar } from '../lib/bilderbuch/fassungen';
   import Diktat from './bilderbuch/Diktat.svelte';
@@ -49,6 +50,9 @@
   let selectedTags: string[] = start?.tags ? [...start.tags] : [];
   let tagInput = '';
   let tagVorschlaege: string[] = [];
+
+  // Sammlung oder Kochschule
+  let kapitel = recipe?.kapitel ?? '', grund = !!kapitel;
 
   // Bild
   let bildDatei: File | null = null;
@@ -272,6 +276,11 @@
       fehlermeldung = 'Bitte einen Titel eingeben.';
       return;
     }
+    if (grund && !kapitel) {
+      status = 'fehler';
+      fehlermeldung = 'In welches Kapitel der Kochschule gehört das Grundrezept?';
+      return;
+    }
 
     status = 'speichern';
     fehlermeldung = '';
@@ -295,6 +304,7 @@
       formData.append('tags', JSON.stringify(selectedTags));
       formData.append('kalorien', String(kalorien || ''));
       formData.append('portionen', String(portionen || ''));
+      formData.append('kapitel', grund ? kapitel : '');
 
       if (bildDatei) {
         formData.append('bild', bildDatei);
@@ -395,6 +405,18 @@
     <input type="text" class="f-tag" bind:value={tagInput} on:input={tagInputChanged} on:keydown={tagKeydown} placeholder="Tag suchen, etwa koreanisch" aria-label="Tag suchen" autocomplete="off" />
     {#if tagVorschlaege.length}<div class="fach-tags">{#each tagVorschlaege as v (v)}<button type="button" class="tag" on:click={() => tagWaehlen(v)}>{tagName(v)}</button>{/each}</div>
     {:else if tagInput.trim()}<p class="ohne-bild">Diesen Tag gibt es im Katalog nicht.</p>{/if}
+
+    <h2>Wohin damit?</h2>
+    <div class="wahl f-wohin" role="radiogroup" aria-label="Wohin damit?">
+      <label class:an={!grund}><input type="radio" bind:group={grund} value={false} /><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.buch} /></svg>Sammlung</label>
+      <label class:an={grund}><input type="radio" bind:group={grund} value={true} /><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.birne} /></svg>Grundrezept</label>
+    </div>
+    {#if grund}
+      <p class="ohne-bild">Steht in der Kochschule statt zwischen den Gerichten. Die Suche findet es weiterhin.</p>
+      <div class="wahl f-kapitel" role="radiogroup" aria-label="Kapitel der Kochschule">
+        {#each KAPITEL as [k, name, bild] (k)}<label class:an={kapitel === k}><input type="radio" bind:group={kapitel} value={k} on:change={() => { if (status === 'fehler') status = 'idle'; }} /><span class="tag-bild" aria-hidden="true">{@html svg(bild)}</span>{name}</label>{/each}
+      </div>
+    {/if}
 
     <h2>Foto</h2>
     <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->

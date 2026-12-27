@@ -20,6 +20,7 @@ hilfe() {
 ./buch konto liste                alle Konten
 
 ./buch warenkunde                 Warenkunde zu 68 Zutaten einlesen
+./buch kochschule laden|entfernen 109 Techniken und 100 Grundrezepte
 ./buch beispiele laden|entfernen  acht Rezepte und ein Menü zum Ausprobieren
 
 ./buch sicherung                  jetzt sichern, nach ./sicherungen
@@ -46,7 +47,7 @@ case "${1:-hilfe}" in
   stopp) docker compose down ;;
   stand) docker compose ps --format 'table {{.Service}}\t{{.Status}}' ;;
   protokoll) shift; docker compose logs -f --tail 100 "$@" ;;
-  konto | beispiele | warenkunde) db "$@" ;;
+  konto | beispiele | warenkunde | kochschule) db "$@" ;;
   sicherung) sicherung ;;
   sicherungen) docker compose exec -T datenbank sh -c "ls -1 /daten/backups | grep zip\$" ;;
   zurueckspielen)

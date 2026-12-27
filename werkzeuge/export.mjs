@@ -14,7 +14,7 @@ if (existsSync(ziel) && readdirSync(ziel).length) { console.error(`${ziel} ist n
 
 const MIT = /^(README\.md|README\.de\.md|LICENSE|NOTICE|SECURITY\.md|CONTRIBUTING\.md|CHANGELOG\.md|\.gitignore|\.dockerignore|\.env\.beispiel|docker-compose\.yml|buch|\.github\/.*|docker\/.*|tests\/.*|werkzeuge\/.*|docs\/(betrieb|ki|recht)\.md|docs\/bilder\/.*|store\/.*|ui\/.*|ext\/.*)$/;
 // Gehört zur eigenen Küche oder ist überholt
-const OHNE = /^(ext\/tests\/test_(warenkunde|postfach)\.py|ext\/scripts\/(prompt_validation\.py|validation_report\.md)|ui\/\.env\.example)$/;
+const OHNE = /^(ext\/tests\/test_(warenkunde|kochschule|postfach)\.py|ext\/scripts\/(prompt_validation\.py|validation_report\.md)|ui\/\.env\.example)$/;
 
 const git = (...a) => execFileSync('git', a, { cwd: wurzel, encoding: 'utf8' });
 const dateien = git('ls-files', '-z').split('\0').filter((f) => MIT.test(f) && !OHNE.test(f));

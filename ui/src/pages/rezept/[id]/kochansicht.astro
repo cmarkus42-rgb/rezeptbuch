@@ -17,6 +17,6 @@ if (!rezept.schritte?.length) return Astro.redirect(`/rezept/${rezept.id}`);
 const bilder = await ladeBilder(rezept.zutaten ?? []);
 ---
 
-<Bilderbuch title={`${rezept.titel} kochen`} farbe={farbe(rezept.id)} kochen>
+<Bilderbuch title={`${rezept.titel} kochen`} farbe={farbe(rezept.id, rezept.kapitel)} kochen>
   <Kochen client:load rezept={rezept} bilder={bilder} />
 </Bilderbuch>

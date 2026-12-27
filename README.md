@@ -14,6 +14,10 @@ Deutsch: [README.de.md](README.de.md)
 |---|---|
 | ![Collection: coloured cards with drawn ingredients](docs/bilder/sammlung.png) | ![Recipe: title page on the left, ingredients with amounts on the right](docs/bilder/rezept.png) |
 
+| Cooking school | A technique explains itself |
+|---|---|
+| ![Cooking school: cards of basic recipes, sorted by chapter](docs/bilder/kochschule.png) | ![Window explaining how to deglaze, with sources](docs/bilder/technik.png) |
+
 | Cooking, step by step | Dark |
 |---|---|
 | ![One step on the whole screen, with the ingredients it needs](docs/bilder/kochen.png) | ![The same view of a recipe in dark colours](docs/bilder/rezept-dunkel.png) |
@@ -22,6 +26,7 @@ Deutsch: [README.de.md](README.de.md)
 - **Menus with a timetable.** The steps of all dishes on one timeline, spread over several days if you like. Each step names its dish, what goes in and what comes out.
 - **Cooking**: ingredients with amounts inside the step, amounts for any number of people, timers, reading aloud.
 - **Shopping list and weekly plan** for each person, notes private or shared.
+- **A cooking school**: 109 techniques and 100 basic recipes, from stock to kimchi. Tap a word like “ablöschen” in a recipe, and the technique explains itself. Every statement links its source.
 - **Background on ingredients** for 68 of them, with sources, and estimated nutrition values.
 - **Shared without fear**: versions of every recipe, a trash bin, protection against overwriting each other.
 - **Your own AI** can be connected (MCP): it searches, plans and fills the shopping list. It can add, but not change or delete.
@@ -39,6 +44,7 @@ cd rezeptbuch
 cp .env.beispiel .env           # enter your address as SEITE_URL
 ./buch start                    # builds the first time
 ./buch konto anlegen anna       # your account; prints the password
+./buch kochschule laden         # techniques and basic recipes
 ./buch beispiele laden          # eight recipes and a menu to try it
 ```
 
@@ -56,19 +62,20 @@ By default only people with an account (`LESEN=konto`). Recipes and photos taken
 
 ## State
 
-Version 1.0.0. One circle of friends uses it, and it was built for them. What that means:
+Version 1.1.0. One circle of friends uses it, and it was built for them. What that means:
 
 - The interface, the tags and the target language of recipes are German. There is no translation.
 - The package is tested from start to restored backup by a script ([tests/paket.py](tests/paket.py)) on ARM and amd64. The script plays the AI with a stand-in, so how well recipes are read depends on your model.
 - Certificates, backups and updates have been tried by few people so far. Keep a copy of your backups elsewhere.
 - Every person with an account can edit every recipe. There are no roles.
+- The basic recipes were compiled from several sources each and proofread, but nobody has cooked them all. Yields are estimates.
 - Nutrition values are estimates from raw ingredients.
 
 What it protects against and what not: [SECURITY.md](SECURITY.md). Taking part: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Built with AI
 
-The code, the drawings and the notes on ingredients were made with Claude Code, under human direction. The notes link their sources; if you find a mistake, please open an issue.
+The code, the drawings, the cooking school and the notes on ingredients were made with Claude Code, under human direction. The notes link their sources; if you find a mistake, please open an issue.
 
 ## License
 
