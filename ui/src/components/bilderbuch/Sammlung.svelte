@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { ICON } from '../../lib/bilderbuch/symbole.js';
-  import type { Anfrage, Ergebnis } from '../../lib/bilderbuch/auswahl';
+  import { worteVon, type Anfrage, type Ergebnis } from '../../lib/bilderbuch/auswahl';
+  import { findeTechniken, offeneTechnik, suchbar } from '../../lib/bilderbuch/techniken';
   import { DAUER, farbe, stillleben, svg } from '../../lib/bilderbuch/rezept';
   import { FACH, FACH_VON, TAG_BILD, tagName } from '../../lib/bilderbuch/tags';
   import { ladeEinkauf, posten } from '../../lib/bilderbuch/mein';
@@ -17,6 +18,7 @@
   let lauf = 0, takt: ReturnType<typeof setTimeout>;
 
   $: gewaehlt = e.anfrage.tags;
+  $: handgriffe = q.trim() ? findeTechniken($suchbar, worteVon(q)) : [];
   $: offen = $posten.filter((p) => !p.erledigt).length;
   $: imFach = (id: string) => gewaehlt.filter((t) => FACH_VON[t] === id).length;
   /** Tags eines Fachs: gewählte und solche mit Treffern, die häufigsten zuerst. */
@@ -64,6 +66,8 @@
     addEventListener('popstate', zurueck);
     return () => removeEventListener('popstate', zurueck);
   });
+
+  const WEBSITE = import.meta.env.PUBLIC_WEBSITE || 'https://github.com/cmarkus42-rgb/rezeptbuch';
 </script>
 
 <div class="s-seite" class:namen={$namenZeigen}>
@@ -109,6 +113,14 @@
     {/if}
   {/if}
 
+  {#if handgriffe.length}
+    <div class="s-technik" role="group" aria-label="Passende Techniken">
+      <strong>{handgriffe.length === 1 ? 'Technik' : 'Techniken'}</strong>
+      {#each handgriffe.slice(0, 3) as t (t.thema)}<button type="button" class="tag" aria-haspopup="dialog" on:click={() => offeneTechnik.set(t.thema)}><span class="tag-bild">{@html svg(t.bild)}</span>{t.name}</button>{/each}
+      <a class="alles" href="/kochschule?q={encodeURIComponent(q.trim())}">{handgriffe.length > 3 ? `Alle ${handgriffe.length} in der Kochschule` : 'In der Kochschule'}</a>
+    </div>
+  {/if}
+
   <div class="s-stand" aria-live="polite">
     <strong>{e.gesamt.toLocaleString('de-DE')} {e.gesamt === 1 ? 'Rezept' : 'Rezepte'}</strong>
     {#each gewaehlt as t (t)}
@@ -143,4 +155,6 @@
       <p class="mehr"><a href={adresse({ seite: bis + 1 })} on:click={(ev) => { ev.preventDefault(); void hole(adresse({ seite: bis + 1 }), 'mehr'); }}>Weitere {Math.min(24, e.gesamt - bis * 24)} zeigen</a></p>
     {/if}
   {/if}
+
+  <p class="s-fuss"><a href={WEBSITE}>Ein eigenes Rezeptbuch für deinen Freundeskreis</a></p>
 </div>

@@ -33,8 +33,10 @@ export const HILFE: Record<Seite, Halt[]> = {
     { ziel: knopf('Ich'), titel: 'Ich', text: 'Dein Konto, dunkle Ansicht, Freunde einladen, deine KI verbinden und wer hier was sehen kann.' },
     { ziel: '.faecher', titel: 'Fächer', text: 'Jedes Fach klappt seine Tags auf. Nimmst du mehrere, bleiben nur Rezepte, auf die alle passen.' },
     { ziel: '.s-stand', titel: 'Wie viele es sind', text: 'Suchst du nach Tags, stehen sie daneben. Tippe einen an, um ihn wieder zu lösen.' },
+    { ziel: '.s-technik', titel: 'Passende Techniken', text: 'Suchst du nach „blanchieren“, steht hier der Handgriff dazu. Tippe ihn an, und er wird erklärt. Der Link daneben führt in die Kochschule.' },
     { ziel: '.karte.schule', titel: 'Kochschule', text: 'Die Seite aus dem Rechenheft führt zu den Techniken und Grundrezepten. In der Sammlung findest du sie über die Suche.' },
     { ziel: '.regal .karte:not(.schule)', titel: 'Ein Rezept', text: 'Auf dem Bild liegt, was hineinkommt. Darunter steht, wie lange es dauert, und das Blatt heißt: ohne Fleisch.' },
+    { ziel: '.s-fuss a', titel: 'Eigenes Rezeptbuch', text: 'Dasselbe Buch, nur leer und auf deinem eigenen Server. Hier steht, was du dafür brauchst.' },
     UHREN,
   ],
   rezept: [
@@ -91,6 +93,7 @@ export const HILFE: Record<Seite, Halt[]> = {
   ],
   kochschule: [
     { titel: 'Kochschule', text: 'Hier stehen die Handgriffe und Grundrezepte, auf denen fast alles andere im Buch aufbaut.' },
+    { ziel: '.ks-leiste .suchfeld', titel: 'Suchen', text: 'Durchsucht Techniken und Grundrezepte zugleich, auch nach Zutaten. „Ei“ findet Biskuit und Eischnee.' },
     { ziel: '.ks-wechsel', titel: 'Zwei Teile', text: 'Links die Techniken, rechts die Grundrezepte. Der Wechsel bleibt beim Blättern oben stehen.' },
     { ziel: '.ks-wege', titel: 'Kapitel', text: 'Springt zu einer Gruppe von Grundrezepten.' },
     { ziel: '.ks-technik', titel: 'Eine Technik', text: 'Tippe sie an: was dabei passiert, wie es geht, woran du es merkst und was gern schiefgeht.' },

@@ -9,6 +9,9 @@ export interface Eintrag { karte: Karte; tags: Set<string>; text: string }
 
 export const JE_SEITE = 24;
 export const glatt = (s: string) => s.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Alle Wörter der Suche müssen vorkommen; `text` ist schon geglättet. */
+export const worteVon = (q: string) => glatt(q).split(/\s+/).filter(Boolean);
+export const trifft = (worte: string[], text: string) => worte.every((w) => text.includes(w));
 
 export function lies(p: URLSearchParams): Anfrage {
   return {
@@ -24,14 +27,14 @@ export function lies(p: URLSearchParams): Anfrage {
 const passt = (e: Eintrag, tags: string[], fach: string) => (fach === 'ernaehrung' ? tags.every((t) => e.tags.has(t)) : tags.some((t) => e.tags.has(t)));
 
 export function werteAus(alle: Eintrag[], anfrage: Anfrage): Ergebnis {
-  const worte = glatt(anfrage.q).split(/\s+/).filter(Boolean);
+  const worte = worteVon(anfrage.q);
   const gewaehlt = FACH.map((f) => ({ id: f.id as string, tags: anfrage.tags.filter((t) => FACH_VON[t] === f.id) })).filter((f) => f.tags.length);
   const treffer: Eintrag[] = [], zahlen: Record<string, number> = {};
   // Grundrezepte haben ihren eigenen Bereich. Wer nach Worten sucht, findet sie trotzdem.
   const ohneSchule = !worte.length && !anfrage.alles, schule = alle.filter((e) => e.karte.kapitel).length;
   for (const e of alle) {
     if (ohneSchule && e.karte.kapitel) continue;
-    if (!worte.every((w) => e.text.includes(w))) continue;
+    if (!trifft(worte, e.text)) continue;
     const verfehlt = gewaehlt.filter((f) => !passt(e, f.tags, f.id));
     if (!verfehlt.length) treffer.push(e);
     if (verfehlt.length > 1) continue;

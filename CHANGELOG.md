@@ -1,5 +1,11 @@
 # Änderungen
 
+## Seit 1.1.0
+
+- Die Suche auf der Startseite findet auch Techniken; antippen öffnet die Erklärung.
+- Die Kochschule hat eine eigene Suche für Techniken und Grundrezepte, auch nach Zutaten.
+- Unter der Sammlung führt ein Link zum Projekt, für alle, die selbst eins aufsetzen wollen.
+
 ## 1.1.0 (27. Dezember 2026)
 
 - Kochschule: 109 Techniken und 100 Grundrezepte aus vielen Küchen, jede Aussage mit Quelle. Laden mit `./buch kochschule laden`, auch nach dem Aktualisieren von 1.0.0

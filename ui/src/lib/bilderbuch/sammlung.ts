@@ -57,8 +57,8 @@ export async function suche(p: URLSearchParams): Promise<Ergebnis> {
   return werteAus(eintraege, anfrage);
 }
 
-/** Alle Grundrezepte der Kochschule nach Namen; null, wenn die Sammlung nicht erreichbar ist. */
-export async function grundrezepte(): Promise<Karte[] | null> {
+/** Alle Grundrezepte der Kochschule nach Namen, mit dem Text für die Suche; null, wenn die Sammlung nicht erreichbar ist. */
+export async function grundrezepte(): Promise<(Karte & { text: string })[] | null> {
   try { await aktuell(); } catch { if (!eintraege.length) return null; }
-  return eintraege.filter((e) => e.karte.kapitel).map((e) => e.karte).sort((a, b) => a.haupt.localeCompare(b.haupt, 'de'));
+  return eintraege.filter((e) => e.karte.kapitel).map((e) => ({ ...e.karte, text: e.text + ' ' + glatt(e.karte.lehre ?? '') })).sort((a, b) => a.haupt.localeCompare(b.haupt, 'de'));
 }

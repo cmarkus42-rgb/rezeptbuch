@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { glatt, lies, werteAus } from '../src/lib/bilderbuch/auswahl.ts';
+import { glatt, lies, trifft, werteAus, worteVon } from '../src/lib/bilderbuch/auswahl.ts';
 
 const e = (id, text, ...tags) => ({ karte: { id }, tags: new Set(tags), text: glatt(text) });
 const alle = [
@@ -33,4 +33,9 @@ test('Volltext: alle Wörter, Umlaute egal, Unbekanntes bricht nichts', () => {
   assert.deepEqual(ids('q=NORI%20ramen'), ['ramen']);
   assert.deepEqual(ids('q=gibtsnicht'), []);
   assert.equal(frage('tag=unsinn&seite=99').anfrage.seite, 1);
+});
+test('Kochschule: alle Wörter, gleich in welcher Reihenfolge und ohne Umlautpunkte', () => {
+  const text = glatt('Butter bräunen in der Pfanne');
+  assert.ok(trifft(worteVon('  Braunen BUTTER '), text) && trifft(worteVon(''), text));
+  assert.ok(!trifft(worteVon('butter ofen'), text));
 });

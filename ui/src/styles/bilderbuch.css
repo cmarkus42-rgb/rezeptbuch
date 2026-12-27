@@ -107,6 +107,7 @@ b { font-weight: 700; }
 .tag .ic { width: 17px; height: 17px; stroke-width: 2.6; }
 .tag-bild { width: 34px; margin-left: -8px; flex: none; }
 .s-stand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 20px 0 16px; min-height: 48px; }
+.s-technik { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 24px 0 0; } .s-technik strong { font: 400 23px/1.15 var(--serife); margin-right: 8px; } .s-technik .alles { font-size: 17px; text-decoration: underline; min-height: 48px; display: inline-flex; align-items: center; }
 .s-stand strong { font: 400 27px/1.15 var(--serife); margin-right: 8px; }
 .alles, .mehr a { text-underline-offset: .2em; }
 .regal { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
@@ -119,6 +120,10 @@ b { font-weight: 700; }
 .karte .angaben .ic { width: 23px; height: 23px; }
 .mehr { text-align: center; padding: 30px 0; font-weight: 600; }
 .mehr a { display: inline-block; padding: 12px 20px; }
+.s-fuss { margin: 72px 0 0; padding: 8px 0 24px; text-align: center; }
+.s-fuss a { display: inline-block; padding: 10px 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+body:has(.hi-karte) .s-fuss { padding-bottom: 250px; } /* die Einladung der Möhre liegt sonst darüber */
+.s-fuss a:hover { color: var(--fg); }
 .leer { max-width: 32em; font-size: 23px; padding: 30px 0; }
 .leer button:not(.text-kn) { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
 .a-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 110px 0 0; }
@@ -415,9 +420,11 @@ a.text-kn { display: inline-grid; place-items: center; text-decoration: none; } 
 .ks-gruss { font-size: 23px; margin-bottom: 20px; } .ks-wege { display: flex; flex-wrap: wrap; gap: 10px; }
 .ks-seite section { margin-top: 44px; scroll-margin-top: 96px; } .ks-seite h2 { font: 400 32px/1.15 var(--serife); margin-bottom: 16px; } .ks-seite h3 { font-size: 20px; font-weight: 600; margin: 22px 0 6px; }
 .ks-seite .ks-kapitel { font: 400 27px/1.15 var(--serife); margin: 0 0 16px; }
-.ks-wechsel { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; margin: 0 -8px; padding: 10px 8px; background: var(--grund); }
+.ks-leiste { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px 30px; margin: 0 -8px; padding: 10px 8px; background: var(--grund); }
+.ks-wechsel { flex: 1.3; display: flex; gap: 10px; } .ks-wechsel b { font: 600 18px/1 var(--schrift); }
 .ks-wechsel a { flex: 0 1 260px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 6px 16px; border-radius: 30px; background: var(--linie); font: 400 23px/1.1 var(--serife); text-decoration: none; } .ks-wechsel a.an { background: var(--text); color: var(--flaeche); } .ks-wechsel svg { width: 38px; height: 38px; flex: none; }
-@media (max-width: 640px) { .ks-wechsel a { flex: 1 1 0; min-width: 0; min-height: 52px; gap: 7px; padding: 6px 8px; font-size: 18px; } .ks-wechsel svg { width: 28px; height: 28px; } }
+@media (max-width: 900px) { .ks-leiste { flex-direction: column; align-items: stretch; } .ks-seite section { scroll-margin-top: 160px; } }
+@media (max-width: 640px) { .ks-wechsel a { flex: 1 1 0; min-width: 0; min-height: 52px; gap: 7px; padding: 6px 8px; font-size: 18px; } .ks-wechsel svg { width: 28px; height: 28px; } .ks-wechsel a:has(b) svg { display: none; } }
 .ks-techniken ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 4px 30px; }
 .ks-technik { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; min-height: 84px; padding: 10px 0; font-size: 18px; line-height: 1.3; } .ks-technik b { display: block; font: 400 23px/1.2 var(--serife); }
 .l-teil { margin-top: 36px; } .l-teil h2 { font: 400 27px/1.2 var(--serife); margin-bottom: 12px; } .l-teil ul { display: grid; gap: 12px; } .l-teil li { max-width: 38em; line-height: 1.5; }
