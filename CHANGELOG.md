@@ -1,6 +1,6 @@
 # Änderungen
 
-## Seit 1.1.0
+## Nachtrag (28. Dezember 2026)
 
 - Die Suche auf der Startseite findet auch Techniken; antippen öffnet die Erklärung.
 - Die Kochschule hat eine eigene Suche für Techniken und Grundrezepte, auch nach Zutaten.

@@ -60,6 +60,10 @@ It works without. Recipe pages that carry their recipe as structured data, as mo
 
 By default only people with an account (`LESEN=konto`). Recipes and photos taken from elsewhere are often protected, so a closed book is the safe choice. `LESEN=offen` opens it for reading.
 
+## Staying up to date
+
+GitHub can mail you new versions: “Watch”, “Custom”, “Releases”. Without an account, use the feed; its address is on the project website under “Neuigkeiten” (link under “About”). Update with `./buch aktualisieren`. The book never checks for updates on its own.
+
 ## State
 
 Version 1.1.0. One circle of friends uses it, and it was built for them. What that means:

@@ -60,6 +60,10 @@ Es geht ohne. Rezeptseiten, die ihr Rezept maschinenlesbar mitliefern, und das t
 
 Ab Werk nur, wer ein Konto hat (`LESEN=konto`). Übernommene Texte und Fotos sind oft geschützt, ein geschlossenes Buch ist deshalb die sichere Wahl. `LESEN=offen` öffnet es zum Lesen.
 
+## Auf dem Laufenden bleiben
+
+GitHub schickt dir neue Versionen per Mail: „Watch“, „Custom“, „Releases“. Ohne Konto geht es per Feed, die Adresse steht auf der Website des Projekts unter „Neuigkeiten“ (Link bei „About“). Aktualisiert wird mit `./buch aktualisieren`. Das Buch selbst fragt nirgends nach Neuem.
+
 ## Stand
 
 Version 1.1.0. Ein Freundeskreis benutzt es, und für ihn ist es gebaut. Das heißt:
